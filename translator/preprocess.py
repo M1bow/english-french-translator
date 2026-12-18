@@ -17,6 +17,9 @@ import unicodedata
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
+# Every row of dictionary.csv must use one of these tags (no blank or "unknown").
+POS_TAGS = {"noun", "verb", "adj", "adv", "det", "pron", "prep", "conj", "num"}
+
 # Decision log for slide 4 (LAB02):
 #   NFC Unicode .......... "cafe\u0301" and "café" become the same string
 #   lowercase ............ dictionary and French corpus are lowercase
@@ -62,6 +65,8 @@ def load_dictionary(path=os.path.join(DATA_DIR, "dictionary.csv")):
         for row in csv.DictReader(f):
             english = row["english"].strip().lower()
             pair = (row["french"].strip().lower(), row["pos"].strip().lower())
+            if pair[1] not in POS_TAGS:
+                raise ValueError(f"dictionary.csv: {english!r} -> {pair[0]!r} has POS {pair[1]!r}")
             if english and pair not in dictionary.setdefault(english, []):
                 dictionary[english].append(pair)
     return dictionary
@@ -136,6 +141,11 @@ def _check_data():
     d = load_dictionary()
     assert len(d) >= 250, len(d)
     assert d["bank"] == [("banque", "noun"), ("rive", "noun")]
+    with open(os.path.join(DATA_DIR, "dictionary.csv"), encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert all(r["english"].strip() and r["french"].strip() for r in rows), "blank field"
+    bad_pos = [r for r in rows if r["pos"].strip().lower() not in POS_TAGS]
+    assert not bad_pos, bad_pos                               # no unknown or missing POS
     for english, pairs in d.items():
         assert clean(english) == [english], english          # every key is one clean token
         for french, pos in pairs:
@@ -153,7 +163,12 @@ def _check_data():
     assert not missing, missing                               # every test word is translatable
     corpus_words = {tok for sent in corpus for tok in sent}
     french = {fr for pairs in d.values() for fr, _ in pairs}
-    print(f"dictionary: {len(d)} English words, {sum(map(len, d.values()))} rows")
+    # every French candidate must appear in the corpus so the LM can score it;
+    # "ai" is the one exception, because French always writes it as "j'ai"
+    unseen = french - corpus_words - {"ai"}
+    assert not unseen, sorted(unseen)
+    print(f"dictionary: {len(d)} English words, {len(rows)} rows, every row has a POS tag "
+          f"({', '.join(sorted(POS_TAGS))})")
     print(f"corpus: {len(corpus)} sentences, {len(corpus_words)} distinct words, "
           f"{len(french & corpus_words)}/{len(french)} dictionary French words seen in it")
     print(f"test set: {len(tests)} pairs, every word covered by the dictionary")
