@@ -1,16 +1,21 @@
-"""preprocess.py - Group 1, Ahmed. Cleaning and spelling fix for the English -> French translator.
+"""preprocess.py - Group 1 (Ahmed: clean, fix_spelling; Omar: load_dictionary).
 
 Contract (team plan, page 1):
     clean(text) -> list[str]            clean("The Red car!") returns ["the", "red", "car"]
+    load_dictionary(path) -> dict       {"bank": [("banque", "noun"), ("rive", "noun")], ...}
     fix_spelling(word, vocab) -> str    nearest dictionary word by edit distance (LAB03)
 
-vocab can be any container of English words, e.g. the dict from Omar's
-load_dictionary("data/dictionary.csv"). Standard library only.
-Run `python preprocess.py` to see the demo and run the self-checks.
+vocab can be any container of English words, e.g. the dict from load_dictionary().
+Standard library only. Run `python preprocess.py` to see the demo, run the
+self-checks and check the files in data/.
 """
 
+import csv
+import os
 import re
 import unicodedata
+
+DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
 # Decision log for slide 4 (LAB02):
 #   NFC Unicode .......... "cafe\u0301" and "café" become the same string
@@ -19,7 +24,8 @@ import unicodedata
 #   punctuation .......... split off and dropped; numbers are kept
 #   no stop-word removal . "the", "a", "not" all need a French word
 #   no stemming .......... "cats" must stay plural
-#   spelling fix ......... only for words not in the dictionary, edit distance <= 2
+#   spelling fix ......... only for words not in the dictionary, edit distance <= 2,
+#                          ties go to the longer word ("bok" -> "book", not "boy")
 #                          (<= 1 for words of 4 letters or fewer, so "café" is not turned into "cat")
 
 CONTRACTIONS = {
@@ -49,6 +55,22 @@ def clean(text):
     return tokens
 
 
+def load_dictionary(path=os.path.join(DATA_DIR, "dictionary.csv")):
+    """Read dictionary.csv (english,french,pos) into {english: [(french, pos), ...]}.  # LAB02"""
+    dictionary = {}
+    with open(path, encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            english = row["english"].strip().lower()
+            pair = (row["french"].strip().lower(), row["pos"].strip().lower())
+            if english and pair not in dictionary.setdefault(english, []):
+                dictionary[english].append(pair)
+    return dictionary
+
+def load_corpus(path=os.path.join(DATA_DIR, "french_corpus.txt")):
+    """Read french_corpus.txt into a list of token lists, one per sentence.  # LAB04"""
+    with open(path, encoding="utf-8") as f:
+        return [line.split() for line in f if line.strip()]
+
 def min_edit_distance(source, target):
     """Unit-cost minimum edit distance (insert, delete, substitute).  # LAB03"""
     n, m = len(source), len(target)
@@ -74,7 +96,8 @@ def fix_spelling(word, vocab, max_distance=2):
         if abs(len(candidate) - len(word)) > limit:
             continue
         d = min_edit_distance(word, candidate)
-        key = (d, abs(len(candidate) - len(word)), candidate)   # same answer on every run
+        # ties: prefer the longer word (a missing letter is the most common typo), then a-z
+        key = (d, -len(candidate), candidate)
         if d <= limit and (best_key is None or key < best_key):
             best, best_key = candidate, key
     return best
@@ -103,12 +126,44 @@ def _self_test():
     assert fix_spelling("xylophone", vocab) == "xylophone"
     assert fix_spelling("teh", vocab) == "teh"   # known limit: a letter swap costs 2 edits
     assert preprocess("She reeds a bok.", vocab) == ["she", "reads", "a", "book"]
+    assert fix_spelling("bok", {"book": [], "boy": []}) == "book"
 
+
+def _check_data():
+    """Checks the three data files against the team contract.  # LAB02 + LAB03"""
+    with open(os.path.join(DATA_DIR, "dictionary.csv"), encoding="utf-8") as f:
+        assert f.readline().strip() == "english,french,pos"
+    d = load_dictionary()
+    assert len(d) >= 250, len(d)
+    assert d["bank"] == [("banque", "noun"), ("rive", "noun")]
+    for english, pairs in d.items():
+        assert clean(english) == [english], english          # every key is one clean token
+        for french, pos in pairs:
+            assert french == french.lower() and " " not in french, french
+    corpus = load_corpus()
+    assert len(corpus) >= 300, len(corpus)
+    for sent in corpus:
+        for tok in sent:
+            assert tok == tok.lower() and all(ch.isalpha() or ch in "'-" for ch in tok), tok
+    with open(os.path.join(DATA_DIR, "test_sentences.csv"), encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        assert reader.fieldnames == ["english", "reference"]
+        tests = list(reader)
+    missing = sorted({w for t in tests for w in preprocess(t["english"], d) if w not in d})
+    assert not missing, missing                               # every test word is translatable
+    corpus_words = {tok for sent in corpus for tok in sent}
+    french = {fr for pairs in d.values() for fr, _ in pairs}
+    print(f"dictionary: {len(d)} English words, {sum(map(len, d.values()))} rows")
+    print(f"corpus: {len(corpus)} sentences, {len(corpus_words)} distinct words, "
+          f"{len(french & corpus_words)}/{len(french)} dictionary French words seen in it")
+    print(f"test set: {len(tests)} pairs, every word covered by the dictionary")
 
 if __name__ == "__main__":
-    demo_vocab = {"house", "she", "reads", "a", "book", "i", "do", "not", "like", "the", "milk"}
+    vocab = load_dictionary()
     print(clean("I don't like the RED car!!"))
-    print("fix_spelling('hous') ->", fix_spelling("hous", demo_vocab))
-    print(preprocess("She reeds a bok.", demo_vocab))
+    print("fix_spelling('hous') ->", fix_spelling("hous", vocab))
+    print(preprocess("She reeds a bok.", vocab))
+    print("bank ->", vocab["bank"])
     _self_test()
+    _check_data()
     print("All preprocess checks passed.")
