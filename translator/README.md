@@ -1,51 +1,54 @@
-# English to French translator
+# English–French Statistical Machine Translator
 
-A small rule-based translator for short English sentences, built only from the
-course labs (LAB02 preprocessing, LAB03 edit distance, LAB04 bigram language
-model) and the Python standard library plus nltk.
+A statistical machine translation (SMT) pipeline from English to French featuring a **Trigram Language Model with Viterbi decoding**, **POS-based reordering**, evaluation scripts, and an interactive **Streamlit UI**.
 
-## How to run
+## Project Structure
 
-From inside the `translator/` folder:
-
+```text
+translator/
+├── app.py                # Streamlit web interface
+├── lm.py                 # N-gram / Trigram Language Model & Viterbi decoder
+├── translate.py          # Candidate translation selection & POS reordering
+├── preprocess.py         # Text preprocessing utilities
+├── evaluate.py           # Translation accuracy evaluation
+├── demo.ipynb            # Walkthrough notebook
+└── data/
+    ├── dictionary.csv    # Bilingual dictionary
+    ├── french_corpus.zip # Compressed French corpus (unzip before running)
+    └── test_sentences.csv
 ```
-python evaluate.py
+
+## Setup & Installation
+
+1. **Create and activate a virtual environment:**
+
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   ```
+
+2. **Install dependencies:**
+
+   ```powershell
+   pip install -r requirements.txt
+   ```
+
+3. **Extract the French corpus:**
+   Unzip `data/french_corpus.zip` directly into `data/` so `data/french_corpus.txt` is available:
+   ```powershell
+   Expand-Archive -Path translator/data/french_corpus.zip -DestinationPath translator/data -Force
+   ```
+
+## Usage
+
+### Run the Streamlit UI
+
+```powershell
+streamlit run translator/app.py
 ```
 
-To check Group 1's code and data on their own:
+### Run Evaluation
 
+```powershell
+python translator/evaluate.py
 ```
-python preprocess.py
-```
-
-## How it works
-
-1. `clean()` lowercases, normalises Unicode, expands contractions and drops punctuation (LAB02).
-2. `fix_spelling()` fixes words that are not in the dictionary, up to 2 edits (LAB03).
-3. `load_dictionary()` gives every English word its French candidates, e.g. bank -> banque, rive.
-4. The bigram language model trained on `data/french_corpus.txt` picks the best candidate (LAB04).
-5. Reorder rules move French adjectives after the noun (the red car -> la voiture rouge).
-
-## Files
-
-| File | What it is | Who |
-|---|---|---|
-| `preprocess.py` | `clean()`, `fix_spelling()`, `min_edit_distance()` | Ahmed (Group 1) |
-| `preprocess.py` | `load_dictionary()`, `load_corpus()` | Omar (Group 1) |
-| `data/dictionary.csv` | 323 English words, 466 rows (english,french,pos), every row POS-tagged | Omar (Group 1) |
-| `data/french_corpus.txt` | 728 lowercase French sentences for the LM | Omar (Group 1) |
-| `data/test_sentences.csv` | 25 English/French test pairs, 4 of them noisy | Ahmed (Group 1) |
-| `lm.py`, `translate.py`, `evaluate.py`, `demo.ipynb` | Language model, translation, evaluation, demo | Aya and Mariam (Group 2) |
-| `slides.pdf` | Presentation | All four |
-| `README.md` | This file | Group 1 |
-
-## Team
-
-- Group 1, data and cleaning: Ahmed, Omar
-- Group 2, engine and evaluation: Aya, Mariam
-
-## Limits
-
-Short sentences only, about 320 known words, no French elision or agreement
-beyond the reorder rules, and a swapped letter ("teh") costs 2 edits so it is
-not fixed. A real next step would be a statistical or neural model.
