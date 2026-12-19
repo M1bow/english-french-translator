@@ -1,54 +1,74 @@
-# English–French Statistical Machine Translator
+# English to French translator
 
-A statistical machine translation (SMT) pipeline from English to French featuring a **Trigram Language Model with Viterbi decoding**, **POS-based reordering**, evaluation scripts, and an interactive **Streamlit UI**.
+A small translator for short English sentences, built only from the course labs:
+LAB02 preprocessing, LAB03 edit distance and regular expressions, LAB04 bigram
+language model. It needs only Python 3.8+ and its standard library.
 
-## Project Structure
+## How to run
 
-```text
-translator/
-├── app.py                # Streamlit web interface
-├── lm.py                 # N-gram / Trigram Language Model & Viterbi decoder
-├── translate.py          # Candidate translation selection & POS reordering
-├── preprocess.py         # Text preprocessing utilities
-├── evaluate.py           # Translation accuracy evaluation
-├── demo.ipynb            # Walkthrough notebook
-└── data/
-    ├── dictionary.csv    # Bilingual dictionary
-    ├── french_corpus.zip # Compressed French corpus (unzip before running)
-    └── test_sentences.csv
+From the project folder (or any folder, using the right path):
+
+```
+python translator/evaluate.py      # results table: 3 versions + perplexity
+python translator/translate.py     # a few sentences, every step shown
+python translator/translate.py "I hate ducks"   # translate your own sentence
+python translator/preprocess.py    # Group 1 self-checks on code and data
 ```
 
-## Setup & Installation
+The demo is `translator/demo.ipynb`: open it in Jupyter or VS Code and choose
+*Run All*. It is saved with its outputs, so it can also be read without running it.
 
-1. **Create and activate a virtual environment:**
+## How it works
 
-   ```powershell
-   python -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   ```
+1. `clean()` lowercases, normalises Unicode, expands contractions and drops punctuation (LAB02).
+2. `fix_spelling()` fixes clear typos only: 1 edit away from a dictionary word, and never a real
+   English word (checked against `data/english_words.txt`), so "hate" is not turned into "have" (LAB03).
+3. The dictionary gives every English word its French candidates, e.g. bank → banque, rive.
+   Plurals are handled (ducks → canards), names stay as they are (Paris), and a word the
+   dictionary does not know is shown as `[word?]` instead of being guessed.
+4. Two English rules: "do not like" → "like not", and noun + noun compounds
+   ("language processing" → "processing of the language").
+5. The bigram LM (add-k, k = 0.1) scores the candidate sentences with beam search and keeps the most likely one (LAB04).
+6. Nine regex rules fix the French: adjective after the noun, le/la/les, missing articles
+   (je déteste les canards), plural verbs, adjective agreement (ma mère est heureuse),
+   de le → du, ne ... pas, elision (le eau → l'eau), spaces (LAB03).
+   Noun gender and number are learned from the corpus (the word before the noun: le, la, les, un, une ...).
 
-2. **Install dependencies:**
+## Results (`python translator/evaluate.py`)
 
-   ```powershell
-   pip install -r requirements.txt
-   ```
+| Version | Word accuracy |
+|---|---|
+| 1. Word by word | 70.1 % |
+| 2. + bigram LM | 83.1 % |
+| 3. + LM + rules | 100.0 % (25 of 25 sentences exact) |
 
-3. **Extract the French corpus:**
-   Unzip `data/french_corpus.zip` directly into `data/` so `data/french_corpus.txt` is available:
-   ```powershell
-   Expand-Archive -Path translator/data/french_corpus.zip -DestinationPath translator/data -Force
-   ```
+On a **fresh test set** of 50 new sentences (`data/test_sentences_new.csv`), written after the rules and
+never used to tune them: 58.4 % → 65.7 % → **90.8 %** (39 of 50 exact). This is the honest number.
 
-## Usage
+LM perplexity on 261 held-out French lines (trained on the other 2,358): k = 1.0 → 144.69, k = 0.1 → 73.21.
 
-### Run the Streamlit UI
+## Files
 
-```powershell
-streamlit run translator/app.py
-```
+| File | What it is | Who |
+|---|---|---|
+| `preprocess.py` | `clean()`, `fix_spelling()`, `min_edit_distance()` | Ahmed (Group 1) |
+| `preprocess.py` | `load_dictionary()`, `load_corpus()` | Omar (Group 1) |
+| `data/dictionary.csv` | 1,087 English words, 1,539 rows (english,french,pos), every row POS-tagged | Omar (Group 1), extended |
+| `data/french_corpus.txt` | 2,619 lowercase French sentences for the LM | Omar (Group 1), extended |
+| `data/english_words.txt` | 10,000 common English words, so real words are not "corrected" ([source](https://github.com/first20hours/google-10000-english), educational use) | |
+| `data/test_sentences.csv` | 25 English/French test pairs, 4 of them noisy | Ahmed (Group 1) |
+| `data/test_sentences_new.csv` | 50 fresh test pairs, never used to tune the rules | added |
+| `lm.py` | `train_lm()`, `score()`, `perplexity()` | Aya (Group 2) |
+| `translate.py` | `translate()`, `translate_word_by_word()`, the rules | Mariam (Group 2) |
+| `evaluate.py` | Accuracy of the 3 versions and perplexity | Aya (Group 2) |
+| `demo.ipynb` | The demo, top to bottom | Mariam (Group 2) |
+| `slides.pdf` | 8 slides | All four |
 
-### Run Evaluation
+## Honest limits
 
-```powershell
-python translator/evaluate.py
-```
+- Short, simple sentences in the present tense, about 1,100 English words. Other words show as `[word?]`.
+- The rules were written after looking at the 25 test sentences, so 100 % is optimistic; 90.8 % on the fresh set is the fair score.
+- Missing: "du pain" (partitive), "on Sunday" → *dimanche*, "-ing" forms ("is sleeping").
+- No object pronouns ("I love you" → *j'aime vous*), no infinitives ("I want to eat"), no -ing or past tenses.
+- A letter swap like "teh" costs 2 edits, so it is not fixed.
+- Next step: a statistical or neural translation model trained on real parallel text.

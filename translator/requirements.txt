@@ -1,1 +1,2 @@
-nltk>=3.8
+# Standard library only (Python 3.8 or newer). Nothing to install to run the code.
+# To open demo.ipynb you need Jupyter, for example:  pip install notebook

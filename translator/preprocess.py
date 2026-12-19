@@ -91,9 +91,19 @@ def min_edit_distance(source, target):
     return D[n][m]
 
 
-def fix_spelling(word, vocab, max_distance=2):
-    """Return the nearest vocab word within the edit limit, else the word unchanged.  # LAB03"""
-    if word in vocab or word.isdigit() or len(word) < 3:
+def load_english_words(path=os.path.join(DATA_DIR, "english_words.txt")):
+    """The 10,000 most common English words (Google web corpus list), one per line.  # LAB03"""
+    with open(path, encoding="utf-8") as f:
+        return {line.strip().lower() for line in f if line.strip()}
+
+
+def fix_spelling(word, vocab, max_distance=2, known_words=()):
+    """Return the nearest vocab word within the edit limit, else the word unchanged.  # LAB03
+
+    A real English word (in known_words) is never "corrected", even when it is not in
+    vocab: "hate" must not become "have" just because the dictionary lacks "hate".
+    """
+    if word in vocab or word in known_words or word.isdigit() or len(word) < 3:
         return word
     limit = min(max_distance, 1) if len(word) <= 4 else max_distance
     best, best_key = word, None
@@ -132,6 +142,10 @@ def _self_test():
     assert fix_spelling("teh", vocab) == "teh"   # known limit: a letter swap costs 2 edits
     assert preprocess("She reeds a bok.", vocab) == ["she", "reads", "a", "book"]
     assert fix_spelling("bok", {"book": [], "boy": []}) == "book"
+    assert fix_spelling("hate", {"have": []}) == "have"                 # without a word list...
+    assert fix_spelling("hate", {"have": []}, known_words={"hate"}) == "hate"   # ...and with one
+    english = load_english_words()
+    assert "hate" in english and "reeds" not in english and "bok" not in english
 
 
 def _check_data():
