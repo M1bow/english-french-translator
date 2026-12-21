@@ -237,7 +237,9 @@ To run it, use **one** of these:
 
 The notebook shows: 1. cleaning and the spelling fix, 2. word by word and what breaks,
 3. the full pipeline step by step, 4. the LM choosing *banque* or *rive* for "bank",
-5. a live cell where you type your own sentence, 6. new sentences, 7. the results table.
+5. a live cell where you type your own sentence, 5b. **Try it yourself**: run the cell, type an
+English sentence in the box, press Enter and get the French (again and again; an empty line stops;
+`SHOW_STEPS = True` shows every step), 6. new sentences, 7. the results table.
 
 ### 6. If something goes wrong
 
