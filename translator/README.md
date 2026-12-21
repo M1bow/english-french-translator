@@ -1,9 +1,9 @@
-# English to French translator (version 3: + the 50k English–French dataset)
+# English to French translator (With Dataset - V3)
 
-> **This is version 3**, on the `with-dataset` branch (folder `english-french-translator-v3`).
+> **This is version 3**, on the `with-dataset-v3` branch (folder `english-french-translator-v3`).
 > It uses a 50,000-row English–French dataset: its French trains the language model, a phrase table
 > and two small rules were added, and 388 held-out pairs give an outside test: **91.4 %** (v2: 62.0 %).
-> **Earlier versions are untouched**: version 1 on `final-fixed`, version 2 on `bigger-dictionary`.
+> **Earlier versions are untouched**: version 1 on `final-fixed-v1`, version 2 on `bigger-dictionary-v2`.
 > See [What changed in version 3](#what-changed-in-version-3) and [version 2](#what-changed-in-version-2).
 
 A small translator for short English sentences, built only from the course labs:
@@ -15,6 +15,16 @@ python3 translator/translate.py "I hate ducks"
 ...
 4. + rules:          Je déteste les canards
 ```
+
+## Versions
+
+| Version | Branch | Folder on the Mac | What it adds |
+|---|---|---|---|
+| **Final Fixed - V1** | [`final-fixed-v1`](https://github.com/M1bow/english-french-translator/tree/final-fixed-v1) | `english-french-translator-final` | The finished course project: 1,087-word dictionary, bigram LM, rules, tests, web apps |
+| **Bigger Dictionary - V2** | [`bigger-dictionary-v2`](https://github.com/M1bow/english-french-translator/tree/bigger-dictionary-v2) | `english-french-translator-v2` | 1,308 more English words (2,395 in total) and 3,263 more corpus lines |
+| **With Dataset - V3** | [`with-dataset-v3`](https://github.com/M1bow/english-french-translator/tree/with-dataset-v3) | `english-french-translator-v3` | The 50k English–French dataset, phrase table, infinitives, -ing forms, team footer |
+
+You are reading **With Dataset - V3**.
 
 ## Run it on a Mac (step by step)
 
@@ -46,7 +56,7 @@ Finder into the Terminal window.
 To get a fresh copy from GitHub instead:
 
 ```bash
-git clone -b with-dataset https://github.com/M1bow/english-french-translator.git
+git clone -b with-dataset-v3 https://github.com/M1bow/english-french-translator.git
 ```
 
 ```bash

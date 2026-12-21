@@ -104,9 +104,20 @@ PAGE = """<!DOCTYPE html>
   .table-wrap { overflow-x: auto; }
   .good { color: var(--good); font-weight: 600; }
   .hidden { display: none; }
-  footer.team { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); text-align: center;
-                color: var(--muted); font-size: .9rem; line-height: 1.7; }
-  footer.team b { color: var(--text); }
+  footer.team { margin-top: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+                padding: 20px; text-align: center; }
+  .tf-kicker { color: var(--muted); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 12px; }
+  .tf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
+  .tf-member { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 10px;
+               background: var(--bg); font-weight: 600; text-align: left; }
+  .tf-avatar { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+               background: var(--accent); color: var(--accent-text); font-size: .75rem; font-weight: 700; }
+  .tf-staff { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin-top: 12px; }
+  .tf-role { padding: 10px 12px; border-radius: 10px; border: 1px dashed var(--line); }
+  .tf-role small { display: block; color: var(--muted); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; }
+  .tf-faculty { margin-top: 14px; color: var(--muted); font-size: .9rem; }
+  .tf-version { display: inline-block; margin-top: 10px; padding: 2px 12px; border-radius: 999px;
+                border: 1px solid var(--line); color: var(--muted); font-size: .75rem; }
 </style>
 </head>
 <body>
@@ -143,9 +154,19 @@ PAGE = """<!DOCTYPE html>
   </div>
 
   <footer class="team">
-    <div><b>Team:</b> Ahmed Ayman · Omar Mohamed · Mariam Waleed · Aya Nor el-deen</div>
-    <div><b>Supervisor:</b> Dr. Fatma Gadelrab &nbsp;|&nbsp; <b>Assistant Lecturer:</b> Badr Gamal</div>
-    <div>Faculty of Computers and Artificial Intelligence, Matrouh University</div>
+    <div class="tf-kicker">Project team</div>
+    <div class="tf-grid">
+      <div class="tf-member"><span class="tf-avatar">AA</span>Ahmed Ayman</div>
+      <div class="tf-member"><span class="tf-avatar">OM</span>Omar Mohamed</div>
+      <div class="tf-member"><span class="tf-avatar">MW</span>Mariam Waleed</div>
+      <div class="tf-member"><span class="tf-avatar">AN</span>Aya Nor el-deen</div>
+    </div>
+    <div class="tf-staff">
+      <div class="tf-role"><small>Supervisor</small><b>Dr. Fatma Gadelrab</b></div>
+      <div class="tf-role"><small>Assistant Lecturer</small><b>Badr Gamal</b></div>
+    </div>
+    <div class="tf-faculty">Faculty of Computers and Artificial Intelligence · Matrouh University</div>
+    <span class="tf-version">With Dataset - V3</span>
   </footer>
 </main>
 <script>

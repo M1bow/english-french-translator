@@ -1419,15 +1419,52 @@ st.markdown(
 # 8. Footer: team, supervisor, faculty
 # ---------------------------------------------------------------------------
 
+TEAM = ["Ahmed Ayman", "Omar Mohamed", "Mariam Waleed", "Aya Nor el-deen"]
+
+
+def _initials(name):
+    return "".join(part[0] for part in name.replace("-", " ").split()[:2]).upper()
+
+
+_members = "".join(
+    f'<div class="tf-member"><span class="tf-avatar">{_initials(n)}</span>'
+    f'<span class="tf-name">{html.escape(n)}</span></div>'
+    for n in TEAM
+)
+
 st.markdown(
-    """
-    <div class="team-footer" style="margin-top:28px;padding:16px 8px 8px;border-top:1px solid rgba(120,110,130,0.25);
-         text-align:center;font-size:0.86rem;line-height:1.6;color:var(--ink-soft);">
-      <div><strong style="color:var(--ink);">Team:</strong>
-        Ahmed Ayman &middot; Omar Mohamed &middot; Mariam Waleed &middot; Aya Nor el-deen</div>
-      <div><strong style="color:var(--ink);">Supervisor:</strong> Dr. Fatma Gadelrab
-        &nbsp;|&nbsp; <strong style="color:var(--ink);">Assistant Lecturer:</strong> Badr Gamal</div>
-      <div>Faculty of Computers and Artificial Intelligence, Matrouh University</div>
+    f"""
+    <style>
+      .tf-wrap {{ margin-top: 26px; padding: 18px 16px 14px; border-radius: 18px;
+                  background: var(--glass-sub); border: 1.5px solid var(--glass-border);
+                  box-shadow: var(--glass-shadow); text-align: center; }}
+      .tf-kicker {{ font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+                    color: var(--ink-muted); margin-bottom: 10px; }}
+      .tf-team {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }}
+      .tf-member {{ display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 12px;
+                    background: rgba(255,255,255,.55); text-align: left; min-width: 0; }}
+      .tf-avatar {{ flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+                    font-size: .7rem; font-weight: 700; color: #fff;
+                    background: linear-gradient(135deg, #b9a7e6, #e9b8a3); }}
+      .tf-name {{ font-size: .86rem; color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }}
+      .tf-staff {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }}
+      .tf-role {{ padding: 8px 10px; border-radius: 12px; border: 1px dashed rgba(120,110,140,.35); }}
+      .tf-role small {{ display: block; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase;
+                        color: var(--ink-muted); }}
+      .tf-role b {{ font-size: .9rem; color: var(--ink); }}
+      .tf-faculty {{ margin-top: 12px; font-size: .8rem; line-height: 1.45; color: var(--ink-soft); }}
+      .tf-version {{ display: inline-block; margin-top: 8px; padding: 2px 10px; border-radius: 999px;
+                     font-size: .7rem; color: var(--ink-soft); background: rgba(255,255,255,.6); }}
+    </style>
+    <div class="tf-wrap">
+      <div class="tf-kicker">Project team</div>
+      <div class="tf-team">{_members}</div>
+      <div class="tf-staff">
+        <div class="tf-role"><small>Supervisor</small><b>Dr. Fatma Gadelrab</b></div>
+        <div class="tf-role"><small>Assistant Lecturer</small><b>Badr Gamal</b></div>
+      </div>
+      <div class="tf-faculty">Faculty of Computers and Artificial Intelligence<br>Matrouh University</div>
+      <span class="tf-version">With Dataset - V3</span>
     </div>
     """,
     unsafe_allow_html=True,
