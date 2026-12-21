@@ -1,54 +1,335 @@
-# English–French Statistical Machine Translator
+# English to French translator (Final Fixed - V1)
 
-A statistical machine translation (SMT) pipeline from English to French featuring a **Trigram Language Model with Viterbi decoding**, **POS-based reordering**, evaluation scripts, and an interactive **Streamlit UI**.
+A small translator for short English sentences, built only from the course labs:
+LAB02 preprocessing, LAB03 edit distance and regular expressions, LAB04 bigram
+language model. It needs only Python 3.8+ and its standard library.
 
-## Project Structure
-
-```text
-translator/
-├── app.py                # Streamlit web interface
-├── lm.py                 # N-gram / Trigram Language Model & Viterbi decoder
-├── translate.py          # Candidate translation selection & POS reordering
-├── preprocess.py         # Text preprocessing utilities
-├── evaluate.py           # Translation accuracy evaluation
-├── demo.ipynb            # Walkthrough notebook
-└── data/
-    ├── dictionary.csv    # Bilingual dictionary
-    ├── french_corpus.zip # Compressed French corpus (unzip before running)
-    └── test_sentences.csv
+```
+python3 translator/translate.py "I hate ducks"
+...
+4. + rules:          Je déteste les canards
 ```
 
-## Setup & Installation
+## Versions
 
-1. **Create and activate a virtual environment:**
+| Version | Branch | Folder on the Mac | What it adds |
+|---|---|---|---|
+| **Final Fixed - V1** | [`final-fixed-v1`](https://github.com/M1bow/english-french-translator/tree/final-fixed-v1) | `english-french-translator-final` | The finished course project: 1,087-word dictionary, bigram LM, rules, tests, web apps |
+| **Bigger Dictionary - V2** | [`bigger-dictionary-v2`](https://github.com/M1bow/english-french-translator/tree/bigger-dictionary-v2) | `english-french-translator-v2` | 1,308 more English words (2,395 in total) and 3,263 more corpus lines |
+| **With Dataset - V3** | [`with-dataset-v3`](https://github.com/M1bow/english-french-translator/tree/with-dataset-v3) | `english-french-translator-v3` | The 50k English–French dataset, phrase table, infinitives, -ing forms, team footer |
 
-   ```powershell
-   python -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   ```
+You are reading **Final Fixed - V1**.
 
-2. **Install dependencies:**
+## Run it on a Mac (step by step)
 
-   ```powershell
-   pip install -r requirements.txt
-   ```
+### 1. Check that Python 3 is there
 
-3. **Extract the French corpus:**
-   Unzip `data/french_corpus.zip` directly into `data/` so `data/french_corpus.txt` is available:
-   ```powershell
-   Expand-Archive -Path translator/data/french_corpus.zip -DestinationPath translator/data -Force
-   ```
+Open **Terminal** (Cmd + Space, type *Terminal*, press Return) and type:
 
-## Usage
-
-### Run the Streamlit UI
-
-```powershell
-streamlit run translator/app.py
+```bash
+python3 --version
 ```
 
-### Run Evaluation
+Any version from 3.8 up works (tested on 3.9.6, the one macOS ships, and on 3.13 and 3.14).
+If macOS asks to install the *Command Line Developer Tools*, click **Install** and wait, then run
+the command again. You can also install Python from <https://www.python.org/downloads/macos/>
+or with Homebrew (`brew install python`).
 
-```powershell
-python translator/evaluate.py
+On a Mac, always type `python3`, not `python`.
+
+### 2. Go to the project folder
+
+```bash
+cd "/Users/ahmedtayel/Projects/NLP /english-french-translator-final"
 ```
+
+Keep the quotes: the folder name `NLP ` ends with a space. If the project is somewhere else,
+`cd` to the folder that contains `translator/`. Tip: type `cd ` and drag the folder from
+Finder into the Terminal window.
+
+To get a fresh copy from GitHub instead:
+
+```bash
+git clone -b final-fixed-v1 https://github.com/M1bow/english-french-translator.git
+```
+
+```bash
+cd english-french-translator
+```
+
+### 3. Nothing to install (except for two optional extras)
+
+The code uses only Python's standard library (`re`, `csv`, `math`, `collections`, `unicodedata`).
+There is no `pip install` step for the scripts. You need Streamlit only for the Streamlit
+interface (`python3 -m pip install streamlit`) and Jupyter only for the notebook (step 5).
+
+### 4. Run every part of the project
+
+Run all commands from the project folder. Each one takes less than a second.
+
+| Command | What it shows |
+|---|---|
+| `python3 translator/tests.py` | Runs every check in the project. Ends with `All tests passed.` |
+| `python3 translator/preprocess.py` | Group 1: cleaning, spelling fix, dictionary, and checks on the data files |
+| `python3 translator/lm.py` | Group 2: the bigram LM on a toy corpus |
+| `python3 translator/translate.py` | Five example sentences, every step shown |
+| `python3 translator/translate.py "your sentence"` | Translates your own sentence, every step shown |
+| `python3 translator/evaluate.py` | The results table: 3 versions, both test sets, perplexity |
+| `python3 translator/simple_app.py` | Simple web interface, nothing to install (see below) |
+| `python3 -m streamlit run translator/app.py` | Streamlit web interface (needs `pip install streamlit`, see below) |
+
+**Web interface 1: simple, nothing to install:**
+
+```bash
+python3 translator/simple_app.py
+```
+
+Terminal prints `Translator running at http://localhost:8000` and your browser opens the page.
+Type a sentence (or click an example) and press **Translate**: you see the French sentence and
+every step (clean + spelling, POS tags, word by word, the LM's choices, the rules).
+**Show results** shows the same accuracy and perplexity table as `evaluate.py`.
+Press **Ctrl + C** in Terminal to stop it. If the browser does not open, go to <http://localhost:8000> yourself.
+It uses only the standard library (`http.server`), so there is still nothing to install.
+
+**Web interface 2: Streamlit (Mariam's app, nicer design):**
+
+```bash
+python3 -m pip install streamlit
+```
+
+```bash
+python3 -m streamlit run translator/app.py
+```
+
+`python3 translator/app.py` also works: it restarts itself through Streamlit.
+It opens at <http://localhost:8501>. Type a sentence and press **Translate**; **Info** shows the
+pipeline details. Press **Ctrl + C** in Terminal to stop it. (If Streamlit asks for an email the
+first time, just press Return.)
+
+**Start with the tests:**
+
+```bash
+python3 translator/tests.py
+```
+
+Expected output:
+
+```
+ok  test_preprocess
+ok  test_lm
+ok  test_translations
+ok  test_evaluation
+All tests passed.
+```
+
+**Translate a sentence** (put it in quotes):
+
+```bash
+python3 translator/translate.py "I don't like the mlk."
+```
+
+Expected output, one line per step of the pipeline:
+
+```
+I don't like the mlk.
+1. Clean + spelling: ['i', 'do', 'not', 'like', 'the', 'milk']
+   POS tags:         ['i/pron', 'do/verb', 'not/adv', 'like/verb', 'the/det', 'milk/noun']
+2. Word by word:     je fais pas aime le lait
+   LM, 'like': P(w|je)*P(pas|w) -> aime 0.000020, aimons 0.000001, aiment 0.000001 -> aime
+   LM, 'the': P(w|pas)*P(lait|w) -> le 0.000554, la 0.000012, les 0.000000 -> le
+3. + LM:             je aime pas le lait
+4. + rules:          Je n'aime pas le lait
+```
+
+Step 1 fixed the typo *mlk → milk* and expanded *don't*. Step 2 is the word-by-word baseline.
+The `LM` lines show why the language model picked each word. Step 4 is the final translation.
+
+More sentences worth showing:
+
+```bash
+python3 translator/translate.py "I sit on the bank of the river" "I go to the bank."
+```
+
+```bash
+python3 translator/translate.py "The children eat delicious bananas" "my mother is happy"
+```
+
+**Check the data:**
+
+```bash
+python3 translator/preprocess.py
+```
+
+ends with:
+
+```
+dictionary: 1087 English words, 1539 rows, every row has a POS tag (adj, adv, conj, det, noun, num, prep, pron, verb)
+corpus: 2619 sentences, 1803 distinct words, 1358/1359 dictionary French words seen in it
+test set: 25 pairs, every word covered by the dictionary
+All preprocess checks passed.
+```
+
+**See the results:**
+
+```bash
+python3 translator/evaluate.py
+```
+
+prints every test sentence with its translation (`ok` = exact match), then:
+
+```
+Version            Word accuracy
+1. Word by word      70.1 %
+2. + bigram LM       83.1 %
+3. + LM + rules     100.0 %
+
+LM perplexity on 261 held-out French lines (trained on the other 2358):
+  k = 1.0   144.69
+  k = 0.1    73.21
+
+Exact matches: 25 of 25
+
+Fresh test set: 50 sentences written after the rules, never tuned on
+1. Word by word      58.4 %
+2. + bigram LM       65.7 %
+3. + LM + rules      90.8 %
+Exact matches: 39 of 50. Wrong ones:
+...
+```
+
+### 5. The demo notebook
+
+`translator/demo.ipynb` walks through the whole project top to bottom. It is saved with its
+outputs, so you can read it on GitHub or in VS Code without running it.
+
+To run it, use **one** of these:
+
+- **VS Code**: install the *Python* and *Jupyter* extensions, open `translator/demo.ipynb`,
+  pick a Python 3 kernel (top right), then click **Run All**.
+- **Jupyter in the browser**:
+
+  ```bash
+  python3 -m pip install notebook
+  ```
+
+  ```bash
+  python3 -m notebook translator/demo.ipynb
+  ```
+
+  A browser tab opens. Choose *Run > Run All Cells*. Stop the server with Ctrl + C in Terminal.
+  (With Anaconda, `jupyter notebook translator/demo.ipynb` works too.)
+- **No browser** (runs the notebook and saves the outputs into it):
+
+  ```bash
+  jupyter nbconvert --to notebook --execute --inplace translator/demo.ipynb
+  ```
+
+The notebook shows: 1. cleaning and the spelling fix, 2. word by word and what breaks,
+3. the full pipeline step by step, 4. the LM choosing *banque* or *rive* for "bank",
+5. a live cell where you type your own sentence, 5b. **Try it yourself**: run the cell, type an
+English sentence in the box, press Enter and get the French (again and again; an empty line stops;
+`SHOW_STEPS = True` shows every step), 6. new sentences, 7. the results table.
+
+### 6. If something goes wrong
+
+| Problem | Fix |
+|---|---|
+| `command not found: python` | Type `python3`. |
+| `can't open file ... No such file or directory` | You are in the wrong folder. `cd` to the folder that holds `translator/` (step 2). |
+| `cd: no such file or directory: /Users/.../NLP` | Put the path in quotes; the folder name ends with a space. |
+| `ModuleNotFoundError: No module named 'preprocess'` in the notebook | Start Jupyter from the project folder and open the notebook inside `translator/`, or in VS Code open the project folder. |
+| `zsh: event not found` when the sentence has `!` | Use single quotes: `python3 translator/translate.py 'Hello!'` |
+| `can't open file '.../translator/translator/...'` | You are already inside `translator/`. Drop the `translator/` part (`python3 simple_app.py`), or `cd ..` first. |
+| `No module named streamlit` | `python3 -m pip install streamlit`, or use `simple_app.py`. |
+
+## How it works
+
+1. `clean()` lowercases, normalises Unicode, expands contractions and drops punctuation (LAB02).
+2. `fix_spelling()` fixes clear typos only: 1 edit away from a dictionary word, and never a real
+   English word (checked against `data/english_words.txt`), so "hate" is not turned into "have" (LAB03).
+3. The dictionary gives every English word its French candidates, e.g. bank → banque, rive.
+   Plurals are handled (ducks → canards), names stay as they are (Paris), and a word the
+   dictionary does not know is shown as `[word?]` instead of being guessed.
+4. Two English rules: "do not like" → "like not", and noun + noun compounds
+   ("language processing" → "processing of the language").
+5. The bigram LM (add-k, k = 0.1) scores the candidate sentences with beam search and keeps the most likely one (LAB04).
+6. Regex rules fix the French: adjective after the noun, le/la/les, missing articles
+   (je déteste les canards), plural verbs, the verb form for each pronoun (je bois, nous buvons),
+   adjective agreement (ma mère est heureuse), de le → du (but de l'hôtel), ne ... pas,
+   elision (le eau → l'eau), spaces (LAB03).
+   Noun gender and number are learned from the corpus (the word before the noun: le, la, les, un, une ...).
+
+## Plan: what to use and why
+
+For a course project the best choice is the one already here: **plain Python, standard library only**.
+
+- **Why no NLTK, spaCy or neural model?** The labs (LAB02 to LAB04) build tokenizing, edit
+  distance, regex and bigram models by hand, and the project is graded on showing those. A library
+  would hide exactly those parts, and a neural model needs large parallel data and a GPU.
+  Standard library only also means nothing to install, so it runs on any Mac or lab PC.
+- **One file per job**, matching the team split:
+  `preprocess.py` (Group 1) → `lm.py` → `translate.py` → `evaluate.py` (Group 2), plus `tests.py`
+  to check everything and `demo.ipynb` for the presentation.
+- **Data in plain text files** (`csv` and `txt`), so anyone can open and extend them in a text editor or Excel.
+- **Tools**: Terminal for the scripts, VS Code with the Jupyter extension (or Jupyter) for the notebook, Git and GitHub to share.
+- **To present**: run `tests.py`, then `evaluate.py`, then live sentences with `translate.py` or the
+  notebook's live cell, then the slides.
+- **To go further** (optional, not needed for the course): a trigram LM, a few more
+  rules (partitive *du pain*, "on Sunday" → *dimanche*, *près de*), or a statistical translation model
+  trained on real parallel text.
+
+## Results (`python3 translator/evaluate.py`)
+
+| Version | Word accuracy |
+|---|---|
+| 1. Word by word | 70.1 % |
+| 2. + bigram LM | 83.1 % |
+| 3. + LM + rules | 100.0 % (25 of 25 sentences exact) |
+
+On a **fresh test set** of 50 new sentences (`data/test_sentences_new.csv`), written after the rules and
+never used to tune them: 58.4 % → 65.7 % → **90.8 %** (39 of 50 exact). This is the honest number.
+
+LM perplexity on 261 held-out French lines (trained on the other 2,358): k = 1.0 → 144.69, k = 0.1 → 73.21.
+
+## Files
+
+| File | What it is | Who |
+|---|---|---|
+| `preprocess.py` | `clean()`, `fix_spelling()`, `min_edit_distance()` | Ahmed (Group 1) |
+| `preprocess.py` | `load_dictionary()`, `load_corpus()` | Omar (Group 1) |
+| `data/dictionary.csv` | 1,087 English words, 1,539 rows (english,french,pos), every row POS-tagged | Omar (Group 1), extended |
+| `data/french_corpus.txt` | 2,619 lowercase French sentences for the LM | Omar (Group 1), extended |
+| `data/english_words.txt` | About 9,900 common English words, so real words are not "corrected" ([source](https://github.com/first20hours/google-10000-english), educational use) | |
+| `data/test_sentences.csv` | 25 English/French test pairs, 4 of them noisy | Ahmed (Group 1) |
+| `data/test_sentences_new.csv` | 50 fresh test pairs, never used to tune the rules | added |
+| `lm.py` | `train_lm()`, `score()`, `perplexity()` | Aya (Group 2) |
+| `translate.py` | `translate()`, `translate_word_by_word()`, the rules | Mariam (Group 2) |
+| `evaluate.py` | Accuracy of the 3 versions and perplexity | Aya (Group 2) |
+| `tests.py` | One command that checks the whole project | added |
+| `app.py` | Streamlit web interface | Mariam (Group 2) |
+| `simple_app.py` | Web interface with no install: type a sentence, see every step, show the results | added |
+| `requirements.txt` | `streamlit` (only for `app.py`); the rest needs nothing | |
+| `demo.ipynb` | The demo, top to bottom | Mariam (Group 2) |
+| `slides.pdf`, `slides.pptx` | 8 slides | All four |
+
+## Bugs fixed in the final check
+
+- **The verb did not agree with a pronoun**: "I drink the water" gave *je boivent l'eau*; now *je bois l'eau*
+  (new rule: each subject pronoun takes its own verb form, e.g. nous mangeons, ils boivent).
+- **Contraction before a vowel**: "to the airport" gave *au aéroport* and "of the hotel" *du hôtel*;
+  now *à l'aéroport* and *de l'hôtel*, and "at school" gives *à l'école*.
+- `translate(None)` crashed; it now returns an empty string.
+- The notebook on the Mac was an old local copy (323-word dictionary); the latest version was restored and re-run.
+- Added `tests.py`, which covers these fixes.
+- The scores did not change: the fixed sentences are not in the test sets, except "We study chemistry
+  at school", which now gets *à l'école* but still misses *la chimie*.
+
+## Honest limits
+
+- Short, simple sentences in the present tense, about 1,100 English words. Other words show as `[word?]`.
+- The rules were written after looking at the 25 test sentences, so 100 % is optimistic; 90.8 % on the fresh set is the fair score.
+- Missing: "du pain" (partitive), "on Sunday" → *dimanche*, "-ing" forms ("is sleeping"), "near" → *près de*.
+- No object pronouns ("I love you" → *j'aime vous*), no infinitives ("I want to eat"), no past tenses.
+- "open" is only a verb in the dictionary, so "the door is open" gives *est ouvrons*.
+- A letter swap like "teh" costs 2 edits, so it is not fixed.
+- Next step: a statistical or neural translation model trained on real parallel text.

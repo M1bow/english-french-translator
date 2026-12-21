@@ -726,3 +726,1894 @@ le garçon est nouveau
 la banque est fermée le soir
 le garçon aime le jardin
 les villes sont grandes
+le canard nage dans le lac
+je déteste les canards
+un canard mange du pain
+la vache est dans le champ
+une vache blanche mange de l'herbe
+le poulet est délicieux
+nous mangeons un poulet
+le lapin saute dans le jardin
+un petit lapin dort
+le lion est fort
+un lion dort sous un arbre
+le cochon est sale
+un cochon mange
+le mouton est blanc
+un mouton est dans le champ
+un animal dort dans la forêt
+l'animal est petit
+un éléphant est grand
+l'éléphant est gris
+le gâteau est délicieux
+je mange un gâteau au chocolat
+le chocolat est bon
+la soupe est chaude
+une soupe de tomate
+la salade est verte
+une salade de tomate
+la tomate est rouge
+une tomate rouge
+la banane est jaune
+une banane jaune
+la carotte est orange
+une carotte et une banane
+le vin est rouge
+un verre de vin
+le bureau est grand
+un bureau moderne
+la bibliothèque est calme
+une bibliothèque célèbre
+le restaurant est cher
+un restaurant célèbre
+un hôtel est près de la gare
+l'hôtel est grand
+un aéroport moderne
+l'aéroport est loin
+la gare est près de l'hôtel
+une gare moderne
+une église est dans la ville
+l'église est vieille
+la chemise est bleue
+une chemise blanche
+la chaussure est noire
+une chaussure brune
+la robe est rose
+une robe violette
+le chapeau est noir
+un chapeau violet
+la bouteille est vide
+une bouteille de vin
+la tasse est pleine
+une tasse de café
+le verre est plein
+un verre d'eau
+une assiette est sur la table
+l'assiette est propre
+le couteau est sur la table
+un couteau est dangereux
+la boîte est vide
+une boîte de chocolat
+une horloge est sur le mur
+l'horloge est vieille
+le mur est blanc
+un mur sombre
+la route est longue
+une route sombre
+le pont est sur la rivière
+un pont célèbre
+une île est dans la mer
+l'île est belle
+la forêt est sombre
+une forêt merveilleuse
+le champ est vert
+un champ de fleurs
+une herbe verte
+l'herbe est verte
+le vent est fort
+un vent froid
+le nuage est gris
+un nuage blanc
+une étoile est dans le ciel
+l'étoile est belle
+un été chaud
+l'été est merveilleux
+un hiver froid
+l'hiver est long
+le mois est long
+un mois de vacances
+une heure est longue
+l'heure est tard
+le nombre est grand
+un nombre simple
+le texte est long
+un texte simple
+la phrase est courte
+une phrase simple
+la traduction est difficile
+une traduction automatique
+le dictionnaire est grand
+un dictionnaire anglais
+le traitement du langage naturel
+le traitement de la langue naturelle
+un traitement automatique
+les données sont importantes
+des données simples
+la machine est moderne
+une machine intelligente
+le modèle est simple
+un modèle de langue
+un apprentissage automatique
+l'apprentissage de la machine
+la science est importante
+une science moderne
+une intelligence artificielle
+l'intelligence artificielle est moderne
+le cours est intéressant
+un cours de langue
+la leçon est facile
+une leçon de grammaire
+un examen difficile
+l'examen est demain
+une idée simple
+l'idée est bonne
+une histoire drôle
+l'histoire est longue
+le journal est sur la table
+un journal anglais
+la carte est grande
+une carte de la ville
+le billet est cher
+un billet de train
+le cadeau est pour ma mère
+un cadeau merveilleux
+la fête est demain
+une fête merveilleuse
+un emploi difficile
+l'emploi est intéressant
+une équipe forte
+l'équipe gagne
+le joueur est fort
+un joueur célèbre
+le roi est riche
+un roi célèbre
+la reine est belle
+une reine célèbre
+une infirmière est à l'hôpital
+l'infirmière est occupée
+le fermier travaille dans le champ
+un fermier pauvre
+la grammaire est difficile
+une grammaire simple
+le problème est difficile
+un problème simple
+le robot est intelligent
+un robot moderne
+le programme est simple
+un programme automatique
+je déteste la pluie
+nous détestons le froid
+ils détestent la soupe
+elle déteste les chats
+je préfère le thé
+nous préférons le café
+ils préfèrent le chocolat
+il préfère la salade
+j'étudie la grammaire
+nous étudions la science
+ils étudient le français
+elle étudie à la bibliothèque
+je comprends la phrase
+nous comprenons le texte
+ils comprennent la question
+il comprend la leçon
+je pense à ma mère
+nous pensons à la fête
+ils pensent à l'examen
+il pense au problème
+j'attends le train
+nous attendons le bus
+ils attendent à la gare
+elle attend son ami
+j'appelle mon père
+nous appelons le médecin
+ils appellent la police
+il appelle sa mère
+je commence le cours
+nous commençons la leçon
+ils commencent le travail
+le film commence
+je finis le livre
+nous finissons le travail
+ils finissent la soupe
+il finit l'examen
+je voyage en été
+nous voyageons en train
+ils voyagent en avion
+elle voyage en hiver
+je visite le musée
+nous visitons la ville
+ils visitent l'église
+il visite la bibliothèque
+je construis une maison
+nous construisons un pont
+ils construisent une route
+il construit un robot
+je traduis la phrase
+nous traduisons le texte
+ils traduisent le livre
+le programme traduit la phrase
+j'utilise un ordinateur
+nous utilisons un dictionnaire
+ils utilisent une machine
+il utilise le programme
+j'enseigne le français
+nous enseignons la science
+ils enseignent la grammaire
+elle enseigne à l'école
+je saute dans le lac
+nous sautons
+ils sautent dans le jardin
+le lapin saute
+je pleure
+nous pleurons
+ils pleurent
+le bébé pleure
+je ris
+nous rions
+ils rient
+elle rit
+je gagne le match
+nous gagnons le jeu
+ils gagnent
+l'équipe gagne le match
+je perds mon billet
+nous perdons le jeu
+ils perdent la clé
+il perd son chapeau
+je vends ma voiture
+nous vendons des fleurs
+ils vendent du pain
+il vend des chaussures
+je paie le billet
+nous payons le dîner
+ils paient le restaurant
+elle paie le café
+le garçon est fâché
+la fille est fâchée
+mon père est occupé
+ma mère est occupée
+le chien est malade
+la fille est malade
+le film est drôle
+une histoire drôle
+le garçon est intelligent
+la fille est intelligente
+le chien est laid
+la maison est laide
+le livre est cher
+la voiture est chère
+le pain est dur
+la chaise est dure
+le chat est doux
+la main est douce
+le ciel est sombre
+la nuit est sombre
+le chanteur est célèbre
+la ville est célèbre
+mon livre préféré
+ma chanson préférée
+un jour merveilleux
+une fête merveilleuse
+le gâteau est délicieux
+la soupe est délicieuse
+la traduction automatique
+un livre simple
+une maison moderne
+le langage naturel
+la langue naturelle
+un langage artificiel
+l'intelligence artificielle
+le chien est brun
+la vache est brune
+la fleur est rose
+un chapeau violet
+une robe violette
+j'ai six chats
+nous avons sept livres
+il y a huit chaises
+elle a neuf ans
+dix enfants jouent
+tu attends le bus
+où est la gare
+où est le marché
+quand est la fête
+pourquoi le bébé pleure
+comment est le film
+qui est le roi
+le marché est grand
+un marché célèbre
+le chien est affamé
+la vache est affamée
+le garçon est assoiffé
+la fille est assoiffée
+les enfants mangent des bananes
+les chats mangent du poisson
+les filles sont fatiguées
+les boîtes sont vides
+je vois un bras
+le bras est ici
+les bras sont ici
+je vois une jambe
+la jambe est ici
+les jambes sont ici
+je vois un pied
+le pied est ici
+les pieds sont ici
+je vois une oreille
+l'oreille est ici
+les oreilles sont ici
+je vois un nez
+le nez est ici
+les nez sont ici
+je vois une bouche
+la bouche est ici
+les bouches sont ici
+je vois un visage
+le visage est ici
+les visages sont ici
+je vois un dos
+le dos est ici
+les dos sont ici
+je vois un cœur
+le cœur est ici
+les cœurs sont ici
+je vois un corps
+le corps est ici
+les corps sont ici
+je vois un doigt
+le doigt est ici
+les doigts sont ici
+je vois un cou
+le cou est ici
+les cous sont ici
+je vois une épaule
+l'épaule est ici
+les épaules sont ici
+je vois un ventre
+le ventre est ici
+les ventres sont ici
+je vois une peau
+la peau est ici
+les peaux sont ici
+je vois une dent
+la dent est ici
+les dents sont ici
+je vois un œil
+l'œil est ici
+les œils sont ici
+je vois des cheveux
+les cheveux sont ici
+je vois une tante
+la tante est ici
+les tantes sont ici
+je vois un oncle
+l'oncle est ici
+les oncles sont ici
+je vois un cousin
+le cousin est ici
+les cousins sont ici
+je vois une grand-mère
+la grand-mère est ici
+les grand-mères sont ici
+je vois un grand-père
+le grand-père est ici
+les grand-pères sont ici
+je vois un fils
+le fils est ici
+les fils sont ici
+je vois une fille
+la fille est ici
+les filles sont ici
+je vois une femme
+la femme est ici
+les femmes sont ici
+je vois un mari
+le mari est ici
+les maris sont ici
+je vois un parent
+le parent est ici
+les parents sont ici
+je vois un beurre
+le beurre est ici
+les beurres sont ici
+je vois un sel
+le sel est ici
+les sels sont ici
+je vois un poivre
+le poivre est ici
+les poivres sont ici
+je vois une huile
+l'huile est ici
+les huiles sont ici
+je vois des pâtes
+les pâtes sont ici
+je vois un oignon
+l'oignon est ici
+les oignons sont ici
+je vois un ail
+l'ail est ici
+les ails sont ici
+je vois un citron
+le citron est ici
+les citrons sont ici
+je vois une fraise
+la fraise est ici
+les fraises sont ici
+je vois un raisin
+le raisin est ici
+les raisins sont ici
+je vois une poire
+la poire est ici
+les poires sont ici
+je vois une pêche
+la pêche est ici
+les pêches sont ici
+je vois une cerise
+la cerise est ici
+les cerises sont ici
+je vois une pastèque
+la pastèque est ici
+les pastèques sont ici
+je vois un légume
+le légume est ici
+les légumes sont ici
+je vois un sandwich
+le sandwich est ici
+les sandwichs sont ici
+je vois une pizza
+la pizza est ici
+les pizzas sont ici
+je vois un biscuit
+le biscuit est ici
+les biscuits sont ici
+je vois un bonbon
+le bonbon est ici
+les bonbons sont ici
+je vois une crème
+la crème est ici
+les crèmes sont ici
+je vois un yaourt
+l'yaourt est ici
+les yaourts sont ici
+je vois un miel
+le miel est ici
+les miels sont ici
+je vois une confiture
+la confiture est ici
+les confitures sont ici
+je vois un petit-déjeuner
+le petit-déjeuner est ici
+les petit-déjeuners sont ici
+je vois une bière
+la bière est ici
+les bières sont ici
+je vois une sauce
+la sauce est ici
+les sauces sont ici
+je vois une farine
+la farine est ici
+les farines sont ici
+je vois un dessert
+le dessert est ici
+les desserts sont ici
+je vois un tigre
+le tigre est ici
+les tigres sont ici
+je vois un ours
+l'ours est ici
+les ours sont ici
+je vois un loup
+le loup est ici
+les loups sont ici
+je vois un renard
+le renard est ici
+les renards sont ici
+je vois un singe
+le singe est ici
+les singes sont ici
+je vois un serpent
+le serpent est ici
+les serpents sont ici
+je vois une grenouille
+la grenouille est ici
+les grenouilles sont ici
+je vois une abeille
+l'abeille est ici
+les abeilles sont ici
+je vois une araignée
+l'araignée est ici
+les araignées sont ici
+je vois un papillon
+le papillon est ici
+les papillons sont ici
+je vois une fourmi
+la fourmi est ici
+les fourmis sont ici
+je vois une chèvre
+la chèvre est ici
+les chèvres sont ici
+je vois un âne
+l'âne est ici
+les ânes sont ici
+je vois un chameau
+le chameau est ici
+les chameaux sont ici
+je vois une girafe
+la girafe est ici
+les girafes sont ici
+je vois un zèbre
+le zèbre est ici
+les zèbres sont ici
+je vois un dauphin
+le dauphin est ici
+les dauphins sont ici
+je vois une baleine
+la baleine est ici
+les baleines sont ici
+je vois un requin
+le requin est ici
+les requins sont ici
+je vois une tortue
+la tortue est ici
+les tortues sont ici
+je vois un aigle
+l'aigle est ici
+les aigles sont ici
+je vois un insecte
+l'insecte est ici
+les insectes sont ici
+je vois un chiot
+le chiot est ici
+les chiots sont ici
+je vois un chaton
+le chaton est ici
+les chatons sont ici
+je vois une poule
+la poule est ici
+les poules sont ici
+je vois un coq
+le coq est ici
+les coqs sont ici
+je vois un village
+le village est ici
+les villages sont ici
+je vois une ville
+la ville est ici
+les villes sont ici
+je vois un appartement
+l'appartement est ici
+les appartements sont ici
+je vois un bâtiment
+le bâtiment est ici
+les bâtiments sont ici
+je vois un magasin
+le magasin est ici
+les magasins sont ici
+je vois un supermarché
+le supermarché est ici
+les supermarchés sont ici
+je vois une boulangerie
+la boulangerie est ici
+les boulangeries sont ici
+je vois une pharmacie
+la pharmacie est ici
+les pharmacies sont ici
+je vois un musée
+le musée est ici
+les musées sont ici
+je vois un cinéma
+le cinéma est ici
+les cinémas sont ici
+je vois un théâtre
+le théâtre est ici
+les théâtres sont ici
+je vois un stade
+le stade est ici
+les stades sont ici
+je vois un zoo
+le zoo est ici
+les zoos sont ici
+je vois une ferme
+la ferme est ici
+les fermes sont ici
+je vois une usine
+l'usine est ici
+les usines sont ici
+je vois un port
+le port est ici
+les ports sont ici
+je vois un désert
+le désert est ici
+les déserts sont ici
+je vois une vallée
+la vallée est ici
+les vallées sont ici
+je vois une colline
+la colline est ici
+les collines sont ici
+je vois un océan
+l'océan est ici
+les océans sont ici
+je vois une capitale
+la capitale est ici
+les capitales sont ici
+je vois un quartier
+le quartier est ici
+les quartiers sont ici
+je vois une place
+la place est ici
+les places sont ici
+je vois un château
+le château est ici
+les châteaux sont ici
+je vois un palais
+le palais est ici
+les palais sont ici
+je vois une prison
+la prison est ici
+les prisons sont ici
+je vois une chambre
+la chambre est ici
+les chambres sont ici
+je vois un garage
+le garage est ici
+les garages sont ici
+je vois un toit
+le toit est ici
+les toits sont ici
+je vois un sol
+le sol est ici
+les sols sont ici
+je vois un plafond
+le plafond est ici
+les plafonds sont ici
+je vois un escalier
+l'escalier est ici
+les escaliers sont ici
+je vois un ascenseur
+l'ascenseur est ici
+les ascenseurs sont ici
+je vois un coin
+le coin est ici
+les coins sont ici
+je vois un centre
+le centre est ici
+les centres sont ici
+je vois un canapé
+le canapé est ici
+les canapés sont ici
+je vois une lampe
+la lampe est ici
+les lampes sont ici
+je vois un miroir
+le miroir est ici
+les miroirs sont ici
+je vois un tapis
+le tapis est ici
+les tapis sont ici
+je vois un rideau
+le rideau est ici
+les rideaux sont ici
+je vois un oreiller
+l'oreiller est ici
+les oreillers sont ici
+je vois une couverture
+la couverture est ici
+les couvertures sont ici
+je vois une serviette
+la serviette est ici
+les serviettes sont ici
+je vois un savon
+le savon est ici
+les savons sont ici
+je vois un portefeuille
+le portefeuille est ici
+les portefeuilles sont ici
+je vois un parapluie
+le parapluie est ici
+les parapluies sont ici
+je vois une bague
+la bague est ici
+les bagues sont ici
+je vois un collier
+le collier est ici
+les colliers sont ici
+je vois des lunettes
+les lunettes sont ici
+je vois un crayon
+le crayon est ici
+les crayons sont ici
+je vois un papier
+le papier est ici
+les papiers sont ici
+je vois un cahier
+le cahier est ici
+les cahiers sont ici
+je vois une gomme
+la gomme est ici
+les gommes sont ici
+je vois une règle
+la règle est ici
+les règles sont ici
+je vois un bureau
+le bureau est ici
+les bureaux sont ici
+je vois un tableau
+le tableau est ici
+les tableaux sont ici
+je vois une enveloppe
+l'enveloppe est ici
+les enveloppes sont ici
+je vois un timbre
+le timbre est ici
+les timbres sont ici
+je vois un écran
+l'écran est ici
+les écrans sont ici
+je vois un clavier
+le clavier est ici
+les claviers sont ici
+je vois une télévision
+la télévision est ici
+les télévisions sont ici
+je vois une radio
+la radio est ici
+les radios sont ici
+je vois une photo
+la photo est ici
+les photos sont ici
+je vois un jouet
+le jouet est ici
+les jouets sont ici
+je vois une poupée
+la poupée est ici
+les poupées sont ici
+je vois une guitare
+la guitare est ici
+les guitares sont ici
+je vois un piano
+le piano est ici
+les pianos sont ici
+je vois un tambour
+le tambour est ici
+les tambours sont ici
+je vois un vélo
+le vélo est ici
+les vélos sont ici
+je vois un camion
+le camion est ici
+les camions sont ici
+je vois un taxi
+le taxi est ici
+les taxis sont ici
+je vois un navire
+le navire est ici
+les navires sont ici
+je vois une moto
+la moto est ici
+les motos sont ici
+je vois un devoir
+le devoir est ici
+les devoirs sont ici
+je vois une note
+la note est ici
+les notes sont ici
+je vois un sujet
+le sujet est ici
+les sujets sont ici
+je vois une histoire
+l'histoire est ici
+les histoires sont ici
+je vois un art
+l'art est ici
+les arts sont ici
+je vois un sport
+le sport est ici
+les sports sont ici
+je vois une biologie
+la biologie est ici
+les biologies sont ici
+je vois une chimie
+la chimie est ici
+les chimies sont ici
+je vois une physique
+la physique est ici
+les physiques sont ici
+je vois une géographie
+la géographie est ici
+les géographies sont ici
+je vois une littérature
+la littérature est ici
+les littératures sont ici
+je vois un vocabulaire
+le vocabulaire est ici
+les vocabulaires sont ici
+je vois un paragraphe
+le paragraphe est ici
+les paragraphes sont ici
+je vois un alphabet
+l'alphabet est ici
+les alphabets sont ici
+je vois un verbe
+le verbe est ici
+les verbes sont ici
+je vois un nom
+le nom est ici
+les noms sont ici
+je vois un adjectif
+l'adjectif est ici
+les adjectifs sont ici
+je vois un corpus
+le corpus est ici
+les corpus sont ici
+je vois un jeton
+le jeton est ici
+les jetons sont ici
+je vois une étiquette
+l'étiquette est ici
+les étiquettes sont ici
+je vois un algorithme
+l'algorithme est ici
+les algorithmes sont ici
+je vois un réseau
+le réseau est ici
+les réseaux sont ici
+je vois un fichier
+le fichier est ici
+les fichiers sont ici
+je vois un dossier
+le dossier est ici
+les dossiers sont ici
+je vois un code
+le code est ici
+les codes sont ici
+je vois un logiciel
+le logiciel est ici
+les logiciels sont ici
+je vois un site
+le site est ici
+les sites sont ici
+je vois un courriel
+le courriel est ici
+les courriels sont ici
+je vois un message
+le message est ici
+les messages sont ici
+je vois un utilisateur
+l'utilisateur est ici
+les utilisateurs sont ici
+je vois un serveur
+le serveur est ici
+les serveurs sont ici
+je vois une mémoire
+la mémoire est ici
+les mémoires sont ici
+je vois une probabilité
+la probabilité est ici
+les probabilités sont ici
+je vois une précision
+la précision est ici
+les précisions sont ici
+je vois une erreur
+l'erreur est ici
+les erreurs sont ici
+je vois un résultat
+le résultat est ici
+les résultats sont ici
+je vois un exemple
+l'exemple est ici
+les exemples sont ici
+je vois un projet
+le projet est ici
+les projets sont ici
+je vois une recherche
+la recherche est ici
+les recherches sont ici
+je vois une information
+l'information est ici
+les informations sont ici
+je vois une connaissance
+la connaissance est ici
+les connaissances sont ici
+je vois une analyse
+l'analyse est ici
+les analyses sont ici
+je vois une orthographe
+l'orthographe est ici
+les orthographes sont ici
+je vois une parole
+la parole est ici
+les paroles sont ici
+je vois une voix
+la voix est ici
+les voix sont ici
+je vois une personne
+la personne est ici
+les personnes sont ici
+je vois un voisin
+le voisin est ici
+les voisins sont ici
+je vois un patron
+le patron est ici
+les patrons sont ici
+je vois un ouvrier
+l'ouvrier est ici
+les ouvriers sont ici
+je vois un ingénieur
+l'ingénieur est ici
+les ingénieurs sont ici
+je vois un avocat
+l'avocat est ici
+les avocats sont ici
+je vois une police
+la police est ici
+les polices sont ici
+je vois un soldat
+le soldat est ici
+les soldats sont ici
+je vois un artiste
+l'artiste est ici
+les artistes sont ici
+je vois un chanteur
+le chanteur est ici
+les chanteurs sont ici
+je vois un écrivain
+l'écrivain est ici
+les écrivains sont ici
+je vois un chef
+le chef est ici
+les chefs sont ici
+je vois un pilote
+le pilote est ici
+les pilotes sont ici
+je vois un chauffeur
+le chauffeur est ici
+les chauffeurs sont ici
+je vois un dentiste
+le dentiste est ici
+les dentistes sont ici
+je vois un scientifique
+le scientifique est ici
+les scientifiques sont ici
+je vois un touriste
+le touriste est ici
+les touristes sont ici
+je vois un invité
+l'invité est ici
+les invités sont ici
+je vois un client
+le client est ici
+les clients sont ici
+je vois un adulte
+l'adulte est ici
+les adultes sont ici
+je vois un prince
+le prince est ici
+les princes sont ici
+je vois une princesse
+la princesse est ici
+les princesses sont ici
+je vois un après-midi
+l'après-midi est ici
+les après-midis sont ici
+je vois une minute
+la minute est ici
+les minutes sont ici
+je vois une seconde
+la seconde est ici
+les secondes sont ici
+je vois un moment
+le moment est ici
+les moments sont ici
+je vois un anniversaire
+l'anniversaire est ici
+les anniversaires sont ici
+je vois une saison
+la saison est ici
+les saisons sont ici
+je vois un printemps
+le printemps est ici
+les printemps sont ici
+je vois un automne
+l'automne est ici
+les automnes sont ici
+je vois un temps
+le temps est ici
+les temps sont ici
+je vois un orage
+l'orage est ici
+les orages sont ici
+je vois un feu
+le feu est ici
+les feux sont ici
+je vois une terre
+la terre est ici
+les terres sont ici
+je vois une pierre
+la pierre est ici
+les pierres sont ici
+je vois un sable
+le sable est ici
+les sables sont ici
+je vois une feuille
+la feuille est ici
+les feuilles sont ici
+je vois une plante
+la plante est ici
+les plantes sont ici
+je vois une glace
+la glace est ici
+les glaces sont ici
+je vois un air
+l'air est ici
+les airs sont ici
+je vois une ombre
+l'ombre est ici
+les ombres sont ici
+je vois une couleur
+la couleur est ici
+les couleurs sont ici
+je vois un bruit
+le bruit est ici
+les bruits sont ici
+je vois une odeur
+l'odeur est ici
+les odeurs sont ici
+je vois un goût
+le goût est ici
+les goûts sont ici
+je vois une vie
+la vie est ici
+les vies sont ici
+je vois une paix
+la paix est ici
+les paix sont ici
+je vois une guerre
+la guerre est ici
+les guerres sont ici
+je vois un prix
+le prix est ici
+les prix sont ici
+je vois un rêve
+le rêve est ici
+les rêves sont ici
+je vois un plan
+le plan est ici
+les plans sont ici
+je vois un chemin
+le chemin est ici
+les chemins sont ici
+je vois une fin
+la fin est ici
+les fins sont ici
+je vois un début
+le début est ici
+les débuts sont ici
+je vois un côté
+le côté est ici
+les côtés sont ici
+je vois une partie
+la partie est ici
+les parties sont ici
+je vois une chose
+la chose est ici
+les choses sont ici
+je vois une santé
+la santé est ici
+les santés sont ici
+je vois un match
+le match est ici
+les matchs sont ici
+je vois un but
+le but est ici
+les buts sont ici
+je vois un lundi
+le lundi est ici
+les lundis sont ici
+je vois un mardi
+le mardi est ici
+les mardis sont ici
+je vois un mercredi
+le mercredi est ici
+les mercredis sont ici
+je vois un jeudi
+le jeudi est ici
+les jeudis sont ici
+je vois un vendredi
+le vendredi est ici
+les vendredis sont ici
+je vois un samedi
+le samedi est ici
+les samedis sont ici
+je vois un dimanche
+le dimanche est ici
+les dimanches sont ici
+je vois un janvier
+le janvier est ici
+les janviers sont ici
+je vois un février
+le février est ici
+les févriers sont ici
+je vois un mars
+le mars est ici
+les mars sont ici
+je vois un avril
+l'avril est ici
+les avrils sont ici
+je vois un mai
+le mai est ici
+les mais sont ici
+je vois un juin
+le juin est ici
+les juins sont ici
+je vois un juillet
+le juillet est ici
+les juillets sont ici
+je vois un août
+l'août est ici
+les aoûts sont ici
+je vois un septembre
+le septembre est ici
+les septembres sont ici
+je vois un octobre
+l'octobre est ici
+les octobres sont ici
+je vois un novembre
+le novembre est ici
+les novembres sont ici
+je vois un décembre
+le décembre est ici
+les décembres sont ici
+je vois un manteau
+le manteau est ici
+les manteaux sont ici
+je vois une veste
+la veste est ici
+les vestes sont ici
+je vois une jupe
+la jupe est ici
+les jupes sont ici
+je vois une chaussette
+la chaussette est ici
+les chaussettes sont ici
+je vois un pantalon
+le pantalon est ici
+les pantalons sont ici
+je vois un mariage
+le mariage est ici
+les mariages sont ici
+je vois une blague
+la blague est ici
+les blagues sont ici
+le garçon est gris
+la fille est grise
+un livre gris
+une maison grise
+le grand livre
+la grande maison
+le gros livre
+la grosse maison
+le garçon est mince
+la fille est mince
+un livre mince
+une maison mince
+le garçon est mouillé
+la fille est mouillée
+un livre mouillé
+une maison mouillée
+le garçon est sec
+la fille est sèche
+un livre sec
+une maison sèche
+le garçon est courageux
+la fille est courageuse
+un livre courageux
+une maison courageuse
+le garçon est paresseux
+la fille est paresseuse
+un livre paresseux
+une maison paresseuse
+le garçon est timide
+la fille est timide
+un livre timide
+une maison timide
+le garçon est nerveux
+la fille est nerveuse
+un livre nerveux
+une maison nerveuse
+le garçon est fier
+la fille est fière
+un livre fier
+une maison fière
+le garçon est poli
+la fille est polie
+un livre poli
+une maison polie
+le garçon est impoli
+la fille est impolie
+un livre impoli
+une maison impolie
+le garçon est honnête
+la fille est honnête
+un livre honnête
+une maison honnête
+le garçon est vrai
+la fille est vraie
+un livre vrai
+une maison vraie
+le garçon est faux
+la fille est fausse
+un livre faux
+une maison fausse
+le garçon est correct
+la fille est correcte
+un livre correct
+une maison correcte
+le garçon est possible
+la fille est possible
+un livre possible
+une maison possible
+le garçon est impossible
+la fille est impossible
+un livre impossible
+une maison impossible
+le garçon est nécessaire
+la fille est nécessaire
+un livre nécessaire
+une maison nécessaire
+le garçon est utile
+la fille est utile
+un livre utile
+une maison utile
+le garçon est inutile
+la fille est inutile
+un livre inutile
+une maison inutile
+le garçon est dangereux
+la fille est dangereuse
+un livre dangereux
+une maison dangereuse
+le garçon est étrange
+la fille est étrange
+un livre étrange
+une maison étrange
+le garçon est différent
+la fille est différente
+un livre différent
+une maison différente
+le garçon est prêt
+la fille est prête
+un livre prêt
+une maison prête
+le garçon est seul
+la fille est seule
+un livre seul
+une maison seule
+le garçon est sûr
+la fille est sûre
+un livre sûr
+une maison sûre
+le garçon est chaud
+la fille est chaude
+un livre chaud
+une maison chaude
+le garçon est frais
+la fille est fraîche
+un livre frais
+une maison fraîche
+le garçon est sucré
+la fille est sucrée
+un livre sucré
+une maison sucrée
+le garçon est salé
+la fille est salée
+un livre salé
+une maison salée
+le garçon est amer
+la fille est amère
+un livre amer
+une maison amère
+le garçon est épicé
+la fille est épicée
+un livre épicé
+une maison épicée
+le garçon est rond
+la fille est ronde
+un livre rond
+une maison ronde
+le garçon est profond
+la fille est profonde
+un livre profond
+une maison profonde
+le garçon est large
+la fille est large
+un livre large
+une maison large
+le garçon est étroit
+la fille est étroite
+un livre étroit
+une maison étroite
+le garçon est bas
+la fille est basse
+un livre bas
+une maison basse
+le garçon est fermé
+la fille est fermée
+un livre fermé
+une maison fermée
+le garçon est cassé
+la fille est cassée
+un livre cassé
+une maison cassée
+le garçon est vivant
+la fille est vivante
+un livre vivant
+une maison vivante
+le garçon est populaire
+la fille est populaire
+un livre populaire
+une maison populaire
+le garçon est privé
+la fille est privée
+un livre privé
+une maison privée
+le garçon est étranger
+la fille est étrangère
+un livre étranger
+une maison étrangère
+le garçon est américain
+la fille est américaine
+un livre américain
+une maison américaine
+le garçon est arabe
+la fille est arabe
+un livre arabe
+une maison arabe
+le garçon est égyptien
+la fille est égyptienne
+un livre égyptien
+une maison égyptienne
+le garçon est allemand
+la fille est allemande
+un livre allemand
+une maison allemande
+le garçon est espagnol
+la fille est espagnole
+un livre espagnol
+une maison espagnole
+le garçon est italien
+la fille est italienne
+un livre italien
+une maison italienne
+le garçon est chinois
+la fille est chinoise
+un livre chinois
+une maison chinoise
+le garçon est japonais
+la fille est japonaise
+un livre japonais
+une maison japonaise
+le garçon est africain
+la fille est africaine
+un livre africain
+une maison africaine
+le garçon est européen
+la fille est européenne
+un livre européen
+une maison européenne
+un livre intelligent
+une maison intelligente
+le garçon est stupide
+la fille est stupide
+un livre stupide
+une maison stupide
+le garçon est fou
+la fille est folle
+un livre fou
+une maison folle
+le garçon est curieux
+la fille est curieuse
+un livre curieux
+une maison curieuse
+le garçon est mignon
+la fille est mignonne
+un livre mignon
+une maison mignonne
+le garçon est bruyant
+la fille est bruyante
+un livre bruyant
+une maison bruyante
+le garçon est brillant
+la fille est brillante
+un livre brillant
+une maison brillante
+le garçon est lisse
+la fille est lisse
+un livre lisse
+une maison lisse
+le garçon est aveugle
+la fille est aveugle
+un livre aveugle
+une maison aveugle
+le garçon est sourd
+la fille est sourde
+un livre sourd
+une maison sourde
+le garçon est ancien
+la fille est ancienne
+un livre ancien
+une maison ancienne
+le premier livre
+la première maison
+le dernier livre
+la dernière maison
+le prochain livre
+la prochaine maison
+le autre livre
+la autre maison
+le garçon est doré
+la fille est dorée
+un livre doré
+une maison dorée
+le garçon est argenté
+la fille est argentée
+un livre argenté
+une maison argentée
+le garçon est calme
+la fille est calme
+un livre calme
+une maison calme
+le garçon est gentil
+la fille est gentille
+un livre gentil
+une maison gentille
+le garçon est excellent
+la fille est excellente
+un livre excellent
+une maison excellente
+le garçon est parfait
+la fille est parfaite
+un livre parfait
+une maison parfaite
+le garçon est lourd
+la fille est lourde
+un livre lourd
+une maison lourde
+je dis aujourd'hui
+nous disons ensemble
+ils disent souvent
+il dit maintenant
+je mets aujourd'hui
+nous mettons ensemble
+ils mettent souvent
+il met maintenant
+je pars aujourd'hui
+nous partons ensemble
+ils partent souvent
+il part maintenant
+je tiens aujourd'hui
+nous tenons ensemble
+ils tiennent souvent
+il tient maintenant
+je deviens aujourd'hui
+nous devenons ensemble
+ils deviennent souvent
+il devient maintenant
+je conduis aujourd'hui
+nous conduisons ensemble
+ils conduisent souvent
+il conduit maintenant
+je dois aujourd'hui
+nous devons ensemble
+ils doivent souvent
+il doit maintenant
+je meurs aujourd'hui
+nous mourons ensemble
+ils meurent souvent
+il meurt maintenant
+j'envoie aujourd'hui
+nous envoyons ensemble
+ils envoient souvent
+il envoie maintenant
+je reçois aujourd'hui
+nous recevons ensemble
+ils reçoivent souvent
+il reçoit maintenant
+je crois aujourd'hui
+nous croyons ensemble
+ils croient souvent
+il croit maintenant
+je peins aujourd'hui
+nous peignons ensemble
+ils peignent souvent
+il peint maintenant
+je lance aujourd'hui
+nous lançons ensemble
+ils lancent souvent
+il lance maintenant
+je réponds aujourd'hui
+nous répondons ensemble
+ils répondent souvent
+il répond maintenant
+j'entends aujourd'hui
+nous entendons ensemble
+ils entendent souvent
+il entend maintenant
+je choisis aujourd'hui
+nous choisissons ensemble
+ils choisissent souvent
+il choisit maintenant
+je remplis aujourd'hui
+nous remplissons ensemble
+ils remplissent souvent
+il remplit maintenant
+je grandis aujourd'hui
+nous grandissons ensemble
+ils grandissent souvent
+il grandit maintenant
+j'obéis aujourd'hui
+nous obéissons ensemble
+ils obéissent souvent
+il obéit maintenant
+je réussis aujourd'hui
+nous réussissons ensemble
+ils réussissent souvent
+il réussit maintenant
+je bouge aujourd'hui
+nous bougeons ensemble
+ils bougent souvent
+il bouge maintenant
+je change aujourd'hui
+nous changeons ensemble
+ils changent souvent
+il change maintenant
+je mélange aujourd'hui
+nous mélangeons ensemble
+ils mélangent souvent
+il mélange maintenant
+je partage aujourd'hui
+nous partageons ensemble
+ils partagent souvent
+il partage maintenant
+je remplace aujourd'hui
+nous remplaçons ensemble
+ils remplacent souvent
+il remplace maintenant
+je vole aujourd'hui
+nous volons ensemble
+ils volent souvent
+il vole maintenant
+je demande aujourd'hui
+nous demandons ensemble
+ils demandent souvent
+il demande maintenant
+j'arrive aujourd'hui
+nous arrivons ensemble
+ils arrivent souvent
+il arrive maintenant
+j'apporte aujourd'hui
+nous apportons ensemble
+ils apportent souvent
+il apporte maintenant
+je grimpe aujourd'hui
+nous grimpons ensemble
+ils grimpent souvent
+il grimpe maintenant
+je compte aujourd'hui
+nous comptons ensemble
+ils comptent souvent
+il compte maintenant
+je traverse aujourd'hui
+nous traversons ensemble
+ils traversent souvent
+il traverse maintenant
+je coupe aujourd'hui
+nous coupons ensemble
+ils coupent souvent
+il coupe maintenant
+je décide aujourd'hui
+nous décidons ensemble
+ils décident souvent
+il décide maintenant
+j'entre aujourd'hui
+nous entrons ensemble
+ils entrent souvent
+il entre maintenant
+j'explique aujourd'hui
+nous expliquons ensemble
+ils expliquent souvent
+il explique maintenant
+je tombe aujourd'hui
+nous tombons ensemble
+ils tombent souvent
+il tombe maintenant
+j'oublie aujourd'hui
+nous oublions ensemble
+ils oublient souvent
+il oublie maintenant
+je devine aujourd'hui
+nous devinons ensemble
+ils devinent souvent
+il devine maintenant
+j'invite aujourd'hui
+nous invitons ensemble
+ils invitent souvent
+il invite maintenant
+je frappe aujourd'hui
+nous frappons ensemble
+ils frappent souvent
+il frappe maintenant
+je regarde aujourd'hui
+nous regardons ensemble
+ils regardent souvent
+il regarde maintenant
+je manque aujourd'hui
+nous manquons ensemble
+ils manquent souvent
+il manque maintenant
+je passe aujourd'hui
+nous passons ensemble
+ils passent souvent
+il passe maintenant
+je prie aujourd'hui
+nous prions ensemble
+ils prient souvent
+il prie maintenant
+je prépare aujourd'hui
+nous préparons ensemble
+ils préparent souvent
+il prépare maintenant
+je tire aujourd'hui
+nous tirons ensemble
+ils tirent souvent
+il tire maintenant
+je pousse aujourd'hui
+nous poussons ensemble
+ils poussent souvent
+il pousse maintenant
+je rentre aujourd'hui
+nous rentrons ensemble
+ils rentrent souvent
+il rentre maintenant
+je sauve aujourd'hui
+nous sauvons ensemble
+ils sauvent souvent
+il sauve maintenant
+je cherche aujourd'hui
+nous cherchons ensemble
+ils cherchent souvent
+il cherche maintenant
+je crie aujourd'hui
+nous crions ensemble
+ils crient souvent
+il crie maintenant
+je montre aujourd'hui
+nous montrons ensemble
+ils montrent souvent
+il montre maintenant
+je fume aujourd'hui
+nous fumons ensemble
+ils fument souvent
+il fume maintenant
+je reste aujourd'hui
+nous restons ensemble
+ils restent souvent
+il reste maintenant
+je parle aujourd'hui
+nous parlons ensemble
+ils parlent souvent
+il parle maintenant
+je remercie aujourd'hui
+nous remercions ensemble
+ils remercient souvent
+il remercie maintenant
+je touche aujourd'hui
+nous touchons ensemble
+ils touchent souvent
+il touche maintenant
+je tourne aujourd'hui
+nous tournons ensemble
+ils tournent souvent
+il tourne maintenant
+je porte aujourd'hui
+nous portons ensemble
+ils portent souvent
+il porte maintenant
+je siffle aujourd'hui
+nous sifflons ensemble
+ils sifflent souvent
+il siffle maintenant
+j'accepte aujourd'hui
+nous acceptons ensemble
+ils acceptent souvent
+il accepte maintenant
+j'ajoute aujourd'hui
+nous ajoutons ensemble
+ils ajoutent souvent
+il ajoute maintenant
+j'emprunte aujourd'hui
+nous empruntons ensemble
+ils empruntent souvent
+il emprunte maintenant
+je casse aujourd'hui
+nous cassons ensemble
+ils cassent souvent
+il casse maintenant
+je brûle aujourd'hui
+nous brûlons ensemble
+ils brûlent souvent
+il brûle maintenant
+je calcule aujourd'hui
+nous calculons ensemble
+ils calculent souvent
+il calcule maintenant
+je fête aujourd'hui
+nous fêtons ensemble
+ils fêtent souvent
+il fête maintenant
+je vérifie aujourd'hui
+nous vérifions ensemble
+ils vérifient souvent
+il vérifie maintenant
+je compare aujourd'hui
+nous comparons ensemble
+ils comparent souvent
+il compare maintenant
+je continue aujourd'hui
+nous continuons ensemble
+ils continuent souvent
+il continue maintenant
+je copie aujourd'hui
+nous copions ensemble
+ils copient souvent
+il copie maintenant
+je crée aujourd'hui
+nous créons ensemble
+ils créent souvent
+il crée maintenant
+je dessine aujourd'hui
+nous dessinons ensemble
+ils dessinent souvent
+il dessine maintenant
+je répare aujourd'hui
+nous réparons ensemble
+ils réparent souvent
+il répare maintenant
+j'imagine aujourd'hui
+nous imaginons ensemble
+ils imaginent souvent
+il imagine maintenant
+j'améliore aujourd'hui
+nous améliorons ensemble
+ils améliorent souvent
+il améliore maintenant
+j'installe aujourd'hui
+nous installons ensemble
+ils installent souvent
+il installe maintenant
+je mesure aujourd'hui
+nous mesurons ensemble
+ils mesurent souvent
+il mesure maintenant
+j'observe aujourd'hui
+nous observons ensemble
+ils observent souvent
+il observe maintenant
+j'organise aujourd'hui
+nous organisons ensemble
+ils organisent souvent
+il organise maintenant
+je pratique aujourd'hui
+nous pratiquons ensemble
+ils pratiquent souvent
+il pratique maintenant
+j'imprime aujourd'hui
+nous imprimons ensemble
+ils impriment souvent
+il imprime maintenant
+j'enregistre aujourd'hui
+nous enregistrons ensemble
+ils enregistrent souvent
+il enregistre maintenant
+je signe aujourd'hui
+nous signons ensemble
+ils signent souvent
+il signe maintenant
+j'arrête aujourd'hui
+nous arrêtons ensemble
+ils arrêtent souvent
+il arrête maintenant
+je raconte aujourd'hui
+nous racontons ensemble
+ils racontent souvent
+il raconte maintenant
+je vote aujourd'hui
+nous votons ensemble
+ils votent souvent
+il vote maintenant
+je classe aujourd'hui
+nous classons ensemble
+ils classent souvent
+il classe maintenant
+j'analyse aujourd'hui
+nous analysons ensemble
+ils analysent souvent
+il analyse maintenant
+j'embrasse aujourd'hui
+nous embrassons ensemble
+ils embrassent souvent
+il embrasse maintenant
+je serre aujourd'hui
+nous serrons ensemble
+ils serrent souvent
+il serre maintenant
+je teste aujourd'hui
+nous testons ensemble
+ils testent souvent
+il teste maintenant
+il court vite
+elle parle lentement
+il chante mal
+je lis parfois le soir
+il est déjà ici
+elle dort encore
+je reviens encore demain
+nous partons bientôt
+il arrive tard
+je me lève tôt
+il y a des fleurs partout
+nous mangeons ensemble
+j'ai seulement un livre
+le film est vraiment drôle
+peut-être demain
+le travail est presque fini
+nous avons assez de pain
+je mange puis je dors
+les enfants jouent dehors
+le chat est dedans
+la ville est loin
+le chien est derrière la maison
+il dort pendant le film
+j'habite ici depuis un an
+nous sommes contre la guerre
+le livre est écrit par un écrivain
+il passe par le parc
+il marche vers la gare
+le chat dort parmi les fleurs
+tout le monde sauf moi
+je parle avec lui
+elle vient avec nous
+je vois eux
+je ne vois rien
+tout est bon
+quelqu'un est à la porte
+il dit quoi
+il pleut donc je reste
+si tu veux
+j'ai onze livres
+il a douze ans
+elle a treize ans
+quatorze enfants jouent
+quinze jours
+seize chaises
+vingt minutes
+trente jours
+quarante livres
+cinquante ans
+cent personnes
+mille fois
+zéro faute
+ces livres sont bons
+tu entends la musique
+tu obéis à ta mère

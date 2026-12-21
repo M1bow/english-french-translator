@@ -1,1 +1,8 @@
-nltk>=3.8
+# Core translator: Standard library only (Python 3.8+).
+# No installation required to run the CLI scripts.
+
+# Web interface:
+streamlit
+
+# To open demo.ipynb:
+# pip install notebook
