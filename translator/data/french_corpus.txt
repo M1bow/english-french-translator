@@ -5880,3 +5880,9 @@ c'est le dixième jour
 chaque matin je bois un café
 il y a plusieurs livres ici
 quel livre est sur la table
+c'est trop cher
+il mange trop
+il est végétarien
+elle est végétarienne
+le voyage est long
+le directeur travaille au bureau

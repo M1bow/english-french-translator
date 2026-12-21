@@ -14,14 +14,53 @@ import math
 import re
 from collections import Counter
 
-from preprocess import clean, fix_spelling, load_corpus, load_dictionary, load_english_words
+import csv
+import os
+
+from preprocess import DATA_DIR, clean, fix_spelling, load_corpus, load_dictionary, load_english_words
 from lm import END, START, score, train_lm
 
 DICTIONARY = load_dictionary()
 ENGLISH_WORDS = load_english_words()
-CORPUS = load_corpus()
+# Our French corpus + the dev French sentences of the 50k dataset (see prepare_dataset.py).
+# The held-out dataset test sentences are never added here.
+DATASET_FRENCH = os.path.join(DATA_DIR, "dataset_french.txt")
+CORPUS = load_corpus() + (load_corpus(DATASET_FRENCH) if os.path.exists(DATASET_FRENCH) else [])
 LM = train_lm(CORPUS, k=0.1)          # k = 0.1 gives the lower perplexity (see evaluate.py)
 BEAM_SIZE = 10                        # how many partial sentences the LM keeps
+
+
+def load_phrases(path=os.path.join(DATA_DIR, "phrases.csv")):
+    """Phrase table: English word groups that French says differently ("this is" -> "c'est").  # LAB03"""
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8", newline="") as f:
+        return {row["english"].strip().lower(): row["french"].strip() for row in csv.DictReader(f)}
+
+
+PHRASES = load_phrases()                                   # {"at home": "à la maison", ...}
+PHRASE_TOKENS = {en.replace(" ", "_"): fr for en, fr in PHRASES.items()}   # "at_home" -> "à la maison"
+
+
+def load_infinitives(path=os.path.join(DATA_DIR, "infinitives.csv")):
+    """French infinitive of every English verb: regular ones from their dictionary forms
+    (mangeons -> manger, finissons -> finir), irregular ones from infinitives.csv (read -> lire).  # LAB02"""
+    infinitives = {}
+    for english, pairs in DICTIONARY.items():
+        verbs = [fr for fr, pos in pairs if pos == "verb"]
+        if len(verbs) != 3:
+            continue
+        je, nous, ils = verbs
+        if nous.endswith("issons"):
+            infinitives[english] = nous[:-6] + "ir"            # finissons -> finir
+        elif je.endswith("e") and ils == je + "nt" and nous.endswith("ons"):
+            stem = nous[:-3]                                  # mangeons -> mange, commençons -> commenç
+            stem = stem[:-1] if stem.endswith("ge") else stem
+            infinitives[english] = stem.replace("ç", "c") + "er"
+    if os.path.exists(path):
+        with open(path, encoding="utf-8", newline="") as f:
+            infinitives.update({r["english"].strip(): r["french"].strip() for r in csv.DictReader(f)})
+    return infinitives
 
 
 # ---------- English side ----------
@@ -68,6 +107,11 @@ def plural_fr(noun):
 
 def candidates(word):
     """French candidates of an English word.  # LAB04"""
+    if word in PHRASE_TOKENS:                  # a phrase: "at_home" -> "à la maison"
+        return [PHRASE_TOKENS[word]]
+    if word.startswith(("to:", "de:")):        # infinitive: "to:read" -> "lire", "de:read" -> "de lire"
+        verb = INFINITIVES[word[3:]]
+        return [verb if word.startswith("to:") else f"de {verb}"]
     if word in DICTIONARY:
         return [french for french, _pos in DICTIONARY[word]]
     base = singular(word)
@@ -86,6 +130,10 @@ def is_only(word, pos):
 
 def pos_of(word):
     """POS tag(s) from the dictionary: 'ducks' -> 'noun', 'bank' -> 'noun', 'Paris' -> 'name'.  # LAB02"""
+    if word in PHRASE_TOKENS:
+        return "phrase"
+    if word.startswith(("to:", "de:")):
+        return "infinitive"
     entries = DICTIONARY.get(word) or DICTIONARY.get(singular(word) or "", [])
     if entries:
         return "/".join(sorted({pos for _fr, pos in entries}))
@@ -94,8 +142,55 @@ def pos_of(word):
     return "name" if word[:1].isupper() else "not in dictionary"
 
 
+def ing_base(word):
+    """'watching' -> 'watch', 'writing' -> 'write', 'running' -> 'run' if it is a known verb.  # LAB02"""
+    if not word.endswith("ing") or word in DICTIONARY:
+        return None
+    stem = word[:-3]
+    for base in (stem, stem + "e", stem[:-1] if len(stem) > 2 and stem[-1] == stem[-2] else None):
+        if base and base in INFINITIVES and pos_of(base) != "not in dictionary":
+            return base
+    return None
+
+
+def third_person(verb):
+    """'watch' -> 'watches', 'study' -> 'studies', 'go' -> 'goes', if that form is in the dictionary.  # LAB02"""
+    for form in (verb + "s", verb + "es", verb[:-1] + "ies"):
+        if form in DICTIONARY:
+            return form
+    return verb
+
+
 def english_rules(tokens):
-    """Two English rules before lookup: negation and noun + noun compounds.  # LAB03"""
+    """English rules before lookup: phrases, negation and noun + noun compounds.  # LAB03"""
+    # phrases first, longest first: "this is" -> one token "this_is" (translated as "c'est")
+    text = " ".join(tokens)
+    for english in sorted(PHRASES, key=len, reverse=True):
+        text = re.sub(rf"\b{re.escape(english)}\b", english.replace(" ", "_"), text)
+    tokens = text.split()
+    # "is watching" -> "watches", "are playing" -> "play" (French has no -ing form)
+    out = []
+    for i, tok in enumerate(tokens):
+        if tok in ("am", "is", "are") and i + 1 < len(tokens):
+            negative = tokens[i + 1] == "not" and i + 2 < len(tokens)
+            base = ing_base(tokens[i + 2] if negative else tokens[i + 1])
+            if base:
+                form = third_person(base) if tok == "is" else base
+                if negative:                               # "is not sleeping" -> "sleeps not"
+                    tokens[i + 1], tokens[i + 2] = form, "not"
+                else:
+                    tokens[i + 1] = form
+                continue                                   # drop "is"
+        out.append(tok)
+    tokens = out
+    # "to read" -> infinitive "lire"; after an adjective "de lire": "it is easy to read" -> "il est facile de lire"
+    out = []
+    for i, tok in enumerate(tokens):
+        if tok == "to" and i + 1 < len(tokens) and tokens[i + 1] in INFINITIVES and i > 0:
+            tokens[i + 1] = ("de:" if "adj" in pos_of(tokens[i - 1]) else "to:") + tokens[i + 1]
+            continue
+        out.append(tok)
+    tokens = out
     # "do not like" -> "like not", so French gets "aime pas" (then rule 6 adds "ne")
     tokens = re.sub(r"\b(?:do|does|did) not (\w+)", r"\1 not", " ".join(tokens)).split()
     # "language processing" -> "processing of the language"; an adjective before it
@@ -125,18 +220,18 @@ def lm_pick(tokens, verbose=False):
     for tok in tokens:
         grown = []
         for words, logp in beams:
-            prev = words[-1] if words else START
+            prev = words[-1].split()[-1] if words else START   # a phrase counts by its last word
             for cand in candidates(tok):
-                grown.append((words + [cand], logp + math.log(score(cand, prev, LM))))
+                grown.append((words + [cand], logp + math.log(score(cand.split()[0], prev, LM))))
         beams = sorted(grown, key=lambda b: b[1], reverse=True)[:BEAM_SIZE]
     if not tokens:
         return ""
-    best = max(beams, key=lambda b: b[1] + math.log(score(END, b[0][-1], LM)))[0]
+    best = max(beams, key=lambda b: b[1] + math.log(score(END, b[0][-1].split()[-1], LM)))[0]
     if verbose:                                            # show why each choice won
         padded = [START] + best + [END]
         for i, tok in enumerate(tokens, start=1):
             if len(candidates(tok)) > 1:
-                prev, nxt = padded[i - 1], padded[i + 1]
+                prev, nxt = padded[i - 1].split()[-1], padded[i + 1].split()[0]
                 probs = ", ".join(f"{c} {score(c, prev, LM) * score(nxt, c, LM):.6f}"
                                   for c in candidates(tok))
                 print(f"   LM, '{tok}': P(w|{prev})*P({nxt}|w) -> {probs} -> {best[i - 1]}")
@@ -184,6 +279,7 @@ def noun_forms(corpus):
 
 
 NOUN_GENDER, PLURAL_NOUNS = noun_forms(CORPUS)
+INFINITIVES = load_infinitives()
 NOUNS = SINGULAR_NOUNS | PLURAL_NOUNS
 # These French adjectives stay BEFORE the noun (grand, petit, bon, beau, jeune, ...).
 BEFORE_NOUN = {"grand", "grande", "petit", "petite", "bon", "bonne", "mauvais", "mauvaise",

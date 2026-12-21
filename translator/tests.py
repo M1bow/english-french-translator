@@ -36,6 +36,14 @@ CASES = [
     ("The soup is tasty.", "La soupe est savoureuse"),
     ("They punish the thief.", "Ils punissent le voleur"),
     ("The plane lands at the airport.", "L'avion atterrit à l'aéroport"),
+    # version 3: phrase table, infinitives, -ing forms, contractions
+    ("This is a good idea.", "C'est une bonne idée"),
+    ("The student studies at home.", "L'étudiant étudie à la maison"),
+    ("It is easy to read.", "Il est facile de lire"),
+    ("I want to learn French.", "Je veux apprendre français"),
+    ("The baby is sleeping.", "Le bébé dort"),
+    ("She is not sleeping.", "Elle ne dort pas"),
+    ("I need a doctor.", "J'ai besoin d'un médecin"),
 ]
 
 
@@ -66,6 +74,7 @@ def test_evaluation():
     assert round(results["accuracy"]["3. + LM + rules"], 1) == 100.0
     assert results["new_accuracy"]["3. + LM + rules"] >= 90.0
     assert results["v2_accuracy"]["3. + LM + rules"] >= 90.0
+    assert results["ds_accuracy"]["3. + LM + rules"] >= 90.0
     assert results["perplexity"][0.1] < results["perplexity"][1.0]
 
 

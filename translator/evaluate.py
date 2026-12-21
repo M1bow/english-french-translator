@@ -33,6 +33,7 @@ def word_accuracy(predicted, reference):
 
 NEW_TESTS = os.path.join(DATA_DIR, "test_sentences_new.csv")
 V2_TESTS = os.path.join(DATA_DIR, "test_sentences_v2.csv")   # 40 sentences with the new words
+DATASET_TESTS = os.path.join(DATA_DIR, "dataset_test.csv")    # 388 held-out pairs of the 50k dataset
 
 
 def score_set(tests):
@@ -49,6 +50,10 @@ def evaluate_all():
     rows, accuracy = score_set(load_test_sentences())
     new_rows, new_accuracy = score_set(load_test_sentences(NEW_TESTS))
     v2_rows, v2_accuracy = score_set(load_test_sentences(V2_TESTS))
+    ds_rows, ds_accuracy = score_set(load_test_sentences(DATASET_TESTS))
+    # Perplexity on real outside French: the held-out dataset references, never seen by the LM.
+    from translate import LM
+    ds_ppl = perplexity([ref for _en, ref in load_test_sentences(DATASET_TESTS)], LM)
 
     # Perplexity: train on 90% of the corpus, test on the other 10% (never seen in training).
     corpus = load_corpus()
@@ -59,6 +64,7 @@ def evaluate_all():
     return {"rows": rows, "accuracy": accuracy, "perplexity": ppl,
             "new_rows": new_rows, "new_accuracy": new_accuracy,
             "v2_rows": v2_rows, "v2_accuracy": v2_accuracy,
+            "ds_rows": ds_rows, "ds_accuracy": ds_accuracy, "ds_perplexity": ds_ppl,
             "held_out": len(held_out), "train": len(train)}
 
 
@@ -94,6 +100,18 @@ def print_results_table(results):
         print(f"{name:<18} {acc:6.1f} %")
     print(f"Exact matches: {len(v2) - len(v2_wrong)} of {len(v2)}. Wrong ones:")
     for english, reference, outputs in v2_wrong:
+        print(f"  {english:<36} -> {outputs[2]:<38} (ref: {reference})")
+
+    ds = results["ds_rows"]
+    ds_wrong = [r for r in ds if r[2][2].lower() != r[1].lower()]
+    print(f"\nDataset test set: {len(ds)} held-out pairs of the 50k English-French dataset "
+          "(never seen by the LM, never used to tune)")
+    for name, acc in results["ds_accuracy"].items():
+        print(f"{name:<18} {acc:6.1f} %")
+    print(f"Exact matches: {len(ds) - len(ds_wrong)} of {len(ds)}")
+    print(f"LM perplexity on their French (k = 0.1, the translator's LM): {results['ds_perplexity']:.2f}")
+    print("First 10 wrong ones:")
+    for english, reference, outputs in ds_wrong[:10]:
         print(f"  {english:<36} -> {outputs[2]:<38} (ref: {reference})")
 
 

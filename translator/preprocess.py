@@ -37,6 +37,10 @@ CONTRACTIONS = {
     "can't": "cannot", "won't": "will not",
     "i'm": "i am", "you're": "you are", "he's": "he is", "she's": "she is", "it's": "it is",
     "we're": "we are", "they're": "they are", "i've": "i have", "i'll": "i will", "let's": "let us",
+    "that's": "that is", "what's": "what is", "there's": "there is", "here's": "here is",
+    "where's": "where is", "who's": "who is", "haven't": "have not", "hasn't": "has not",
+    "couldn't": "could not", "wouldn't": "would not", "shouldn't": "should not",
+    "you've": "you have", "we've": "we have", "they've": "they have",
 }
 
 _APOSTROPHES = re.compile(r"[\u2018\u2019\u02bc`\u00b4]")

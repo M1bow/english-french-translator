@@ -57,6 +57,8 @@ def results_summary():
         "new_wrong": wrong(r["new_rows"]),
         "v2_accuracy": r["v2_accuracy"], "v2_exact": len(r["v2_rows"]) - len(wrong(r["v2_rows"])),
         "v2_total": len(r["v2_rows"]),
+        "ds_accuracy": r["ds_accuracy"], "ds_exact": len(r["ds_rows"]) - len(wrong(r["ds_rows"])),
+        "ds_total": len(r["ds_rows"]),
     }
 
 
@@ -180,13 +182,14 @@ $("results-btn").onclick = async () => {
   const names = Object.keys(r.accuracy);
   const rows = names.map(n => `<tr><td>${esc(n)}</td><td class="num">${r.accuracy[n].toFixed(1)} %</td>
                                  <td class="num">${r.new_accuracy[n].toFixed(1)} %</td>
-                                 <td class="num">${r.v2_accuracy[n].toFixed(1)} %</td></tr>`).join("");
+                                 <td class="num">${r.v2_accuracy[n].toFixed(1)} %</td>
+                                 <td class="num">${r.ds_accuracy[n].toFixed(1)} %</td></tr>`).join("");
   const wrong = r.new_wrong.map(w => `<tr><td>${esc(w.english)}</td><td>${esc(w.output)}</td><td>${esc(w.reference)}</td></tr>`).join("");
   $("results").innerHTML = `
     <div class="table-wrap" style="margin-top:12px"><table>
-      <tr><th>Version</th><th class="num">Test set (${r.total})</th><th class="num">Fresh set (${r.new_total})</th><th class="num">New words (${r.v2_total})</th></tr>
+      <tr><th>Version</th><th class="num">Test set (${r.total})</th><th class="num">Fresh set (${r.new_total})</th><th class="num">New words (${r.v2_total})</th><th class="num">50k dataset (${r.ds_total})</th></tr>
       ${rows}
-      <tr><td>Exact sentences</td><td class="num good">${r.exact} / ${r.total}</td><td class="num good">${r.new_exact} / ${r.new_total}</td><td class="num good">${r.v2_exact} / ${r.v2_total}</td></tr>
+      <tr><td>Exact sentences</td><td class="num good">${r.exact} / ${r.total}</td><td class="num good">${r.new_exact} / ${r.new_total}</td><td class="num good">${r.v2_exact} / ${r.v2_total}</td><td class="num good">${r.ds_exact} / ${r.ds_total}</td></tr>
     </table></div>
     <p>LM perplexity on held-out French: k = 1.0 → <b>${r.perplexity["1.0"].toFixed(2)}</b>,
        k = 0.1 → <b>${r.perplexity["0.1"].toFixed(2)}</b> (lower is better)</p>

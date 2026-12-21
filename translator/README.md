@@ -1,9 +1,10 @@
-# English to French translator (version 2: bigger dictionary)
+# English to French translator (version 3: + the 50k English–French dataset)
 
-> **This is version 2**, on the `bigger-dictionary` branch. It adds 1,308 English words
-> (2,395 in total) and 3,263 French corpus lines; no old row was removed or changed.
-> **Version 1 is untouched** on the `final-fixed` branch, in the folder `english-french-translator-final`.
-> See [What changed in version 2](#what-changed-in-version-2).
+> **This is version 3**, on the `with-dataset` branch (folder `english-french-translator-v3`).
+> It uses a 50,000-row English–French dataset: its French trains the language model, a phrase table
+> and two small rules were added, and 388 held-out pairs give an outside test: **91.4 %** (v2: 62.0 %).
+> **Earlier versions are untouched**: version 1 on `final-fixed`, version 2 on `bigger-dictionary`.
+> See [What changed in version 3](#what-changed-in-version-3) and [version 2](#what-changed-in-version-2).
 
 A small translator for short English sentences, built only from the course labs:
 LAB02 preprocessing, LAB03 edit distance and regular expressions, LAB04 bigram
@@ -35,7 +36,7 @@ On a Mac, always type `python3`, not `python`.
 ### 2. Go to the project folder
 
 ```bash
-cd "/Users/ahmedtayel/Projects/NLP /english-french-translator-v2"
+cd "/Users/ahmedtayel/Projects/NLP /english-french-translator-v3"
 ```
 
 Keep the quotes: the folder name `NLP ` ends with a space. If the project is somewhere else,
@@ -45,7 +46,7 @@ Finder into the Terminal window.
 To get a fresh copy from GitHub instead:
 
 ```bash
-git clone -b bigger-dictionary https://github.com/M1bow/english-french-translator.git
+git clone -b with-dataset https://github.com/M1bow/english-french-translator.git
 ```
 
 ```bash
@@ -158,8 +159,8 @@ python3 translator/preprocess.py
 ends with:
 
 ```
-dictionary: 2395 English words, 3272 rows, every row has a POS tag (adj, adv, conj, det, noun, num, prep, pron, verb)
-corpus: 5882 sentences, 4040 distinct words, 2903/2904 dictionary French words seen in it
+dictionary: 2397 English words, 3277 rows, every row has a POS tag (adj, adv, conj, det, noun, num, prep, pron, verb)
+corpus: 5888 sentences, 4043 distinct words, 2906/2907 dictionary French words seen in it
 test set: 25 pairs, every word covered by the dictionary
 All preprocess checks passed.
 ```
@@ -178,24 +179,32 @@ Version            Word accuracy
 2. + bigram LM       83.2 %
 3. + LM + rules     100.0 %
 
-LM perplexity on 588 held-out French lines (trained on the other 5294):
-  k = 1.0   223.80
-  k = 0.1   111.27
+LM perplexity on 588 held-out French lines (trained on the other 5300):
+  k = 1.0   227.55
+  k = 0.1   113.13
 
 Exact matches: 25 of 25
 
 Fresh test set: 50 sentences written after the rules, never tuned on
 1. Word by word      58.4 %
-2. + bigram LM       65.7 %
-3. + LM + rules      90.8 %
-Exact matches: 39 of 50. Wrong ones:
+2. + bigram LM       66.0 %
+3. + LM + rules      91.8 %
+Exact matches: 40 of 50. Wrong ones:
 ...
 
 New-words test set: 40 sentences using the added words, written before any run
 1. Word by word      69.8 %
-2. + bigram LM       81.5 %
+2. + bigram LM       82.0 %
 3. + LM + rules      91.0 %
 Exact matches: 33 of 40. Wrong ones:
+...
+
+Dataset test set: 388 held-out pairs of the 50k English-French dataset (never seen by the LM, never used to tune)
+1. Word by word      43.4 %
+2. + bigram LM       44.5 %
+3. + LM + rules      91.4 %
+Exact matches: 343 of 388
+LM perplexity on their French (k = 0.1, the translator's LM): 33.08
 ...
 ```
 
@@ -287,12 +296,18 @@ For a course project the best choice is the one already here: **plain Python, st
 | 3. + LM + rules | 100.0 % (25 of 25 sentences exact) |
 
 On a **fresh test set** of 50 new sentences (`data/test_sentences_new.csv`), written after the rules and
-never used to tune them: 58.4 % → 65.7 % → **90.8 %** (39 of 50 exact). This is the honest number.
+never used to tune them: 58.4 % → 66.0 % → **91.8 %** (40 of 50 exact; 90.8 % in versions 1 and 2).
+
+On the **50k dataset's held-out test** (`data/dataset_test.csv`, 388 pairs written by other people, never seen
+by the LM and never used to tune): 43.4 % → 44.5 % → **91.4 %** (343 of 388 exact). Version 2 got 62.0 % on
+the same sentences. This is the best outside number, with one caveat: the dataset is built from templates,
+so these sentences look like the dev ones (different sentences, same patterns).
 
 On the **new-words test set** of 40 sentences (`data/test_sentences_v2.csv`) that use the added words,
-written before the translator was run on them: 69.8 % → 81.5 % → **91.0 %** (33 of 40 exact).
+written before the translator was run on them: 69.8 % → 82.0 % → **91.0 %** (33 of 40 exact).
 
-LM perplexity on 588 held-out French lines (trained on the other 5,294): k = 1.0 → 223.80, k = 0.1 → 111.27.
+LM perplexity on 588 held-out French lines of our corpus (trained on the other 5,300): k = 1.0 → 227.55, k = 0.1 → 113.13.
+On the dataset's held-out French the translator's LM (our corpus + dataset dev French) scores **33.08**.
 It is higher than in version 1 (144.69 and 73.21) because the vocabulary more than doubled
 (1,803 → 4,040 French words) and most new words appear only 2 or 3 times, so held-out lines
 contain rarer words. The two numbers are not comparable; k = 0.1 is still clearly better than k = 1.
@@ -309,6 +324,12 @@ contain rarer words. The two numbers are not comparable; k = 0.1 is still clearl
 | `data/test_sentences.csv` | 25 English/French test pairs, 4 of them noisy | Ahmed (Group 1) |
 | `data/test_sentences_new.csv` | 50 fresh test pairs, never used to tune the rules | added |
 | `data/test_sentences_v2.csv` | 40 test pairs that use the version-2 words, never used for tuning | added (v2) |
+| `data/dataset_dev.csv` | 1,551 dataset pairs (english,reference) used to look at errors | added (v3) |
+| `data/dataset_test.csv` | 388 held-out dataset pairs, never seen by the LM or used to tune | added (v3) |
+| `data/dataset_french.txt` | The French side of the 1,551 dev pairs, added to the LM's training text | added (v3) |
+| `data/phrases.csv` | 45 English word groups and their French (this is → c'est, at home → à la maison) | added (v3) |
+| `data/infinitives.csv` | 47 irregular French infinitives (read → lire); regular ones are worked out from the dictionary | added (v3) |
+| `prepare_dataset.py` | Makes the three dataset files above from the downloaded CSVs | added (v3) |
 | `lm.py` | `train_lm()`, `score()`, `perplexity()` | Aya (Group 2) |
 | `translate.py` | `translate()`, `translate_word_by_word()`, the rules | Mariam (Group 2) |
 | `evaluate.py` | Accuracy of the 3 versions and perplexity | Aya (Group 2) |
@@ -331,6 +352,34 @@ contain rarer words. The two numbers are not comparable; k = 0.1 is still clearl
 - The scores did not change: the fixed sentences are not in the test sets, except "We study chemistry
   at school", which now gets *à l'école* but still misses *la chimie*.
 
+## What changed in version 3
+
+**The dataset.** "English–French Translation Dataset (SFT / LoRA Ready)", 50,000 rows
+(train / validation / test CSV files), license **CC BY 4.0**. We use only its `english` and `french` columns.
+
+- **Cleaning** (`prepare_dataset.py`): the 50,000 rows hold only 2,275 different pairs, and 2,490 of the
+  2,500 test rows are also in train, so its own split is not a fair test. We remove duplicates and the
+  336 birthday-date sentences ("My birthday is on May 25"), make the French lowercase without punctuation,
+  and split the 1,939 pairs 80 / 20 with a fixed seed: **1,551 dev pairs** and **388 held-out test pairs**.
+  To rebuild them: `python3 translator/prepare_dataset.py "/path/to/archive (2)"`.
+- **LM**: the bigram model now also trains on the 1,551 dev French sentences (7,439 sentences in all).
+  The held-out French is never added.
+- **Phrase table** (`data/phrases.csv`): English word groups that French says differently, matched before
+  lookup: "this is" → *c'est*, "at home" → *à la maison*, "in the morning" → *le matin*, "I need" → *j'ai besoin de*,
+  greetings. This is the simplest form of phrase-based translation.
+- **Infinitives**: "it is easy to read" → *il est facile de lire*, "I want to learn" → *je veux apprendre*.
+- **-ing forms**: "he is watching" → *il regarde*, "the baby is sleeping" → *le bébé dort*.
+- **More contractions**: that's, what's, there's, haven't, couldn't ...
+- 5 dictionary rows added (manager → *directeur*, too → *trop*, vegetarian, journey); nothing removed.
+- Every change came from errors on the **dev** part. The held-out part was scored once, at the end.
+
+| Test set | v2 | v3 |
+|---|---|---|
+| 25 test sentences | 100 % | 100 % |
+| 50 fresh sentences | 90.8 % | **91.8 %** |
+| 40 new-words sentences | 91.0 % | 91.0 % |
+| 388 held-out dataset pairs | 62.0 % | **91.4 %** |
+
 ## What changed in version 2
 
 - **1,308 new English words** in `data/dictionary.csv`: 1,733 new rows, each with english, french and pos.
@@ -347,14 +396,16 @@ contain rarer words. The two numbers are not comparable; k = 0.1 is still clearl
   `tests.py`, `simple_app.py` and the notebook show its results.
 - Scores on the old test sets did not drop: 100 % and 90.8 % as before.
 - Words left out on purpose: the missing words of the fresh test set ("over", "football", "sleeping"),
-  so that its 90.8 % stays a fair score.
+  so that its 90.8 % stays a fair score. (In version 3 the -ing rule, made for the dataset, also fixes
+  "is sleeping", which is why the fresh set went to 91.8 %.)
 
 ## Honest limits
 
 - Short, simple sentences in the present tense, about 2,400 English words. Other words show as `[word?]`.
 - The rules were written after looking at the 25 test sentences, so 100 % is optimistic; 90.8 % on the fresh set is the fair score.
 - Missing: "du pain" (partitive), "on Sunday" → *dimanche*, "-ing" forms ("is sleeping"), "near" → *près de*.
-- No object pronouns ("I love you" → *j'aime vous*), no infinitives ("I want to eat"), no past tenses.
+- No object pronouns ("I love you" → *j'aime vous*), no past tenses, no imperatives ("Call the police!").
+- Idioms not in the phrase table are translated word by word ("time flies" → *le temps vole*).
 - "open" is only a verb in the dictionary, so "the door is open" gives *est ouvrons*.
 - A letter swap like "teh" costs 2 edits, so it is not fixed.
 - "le homard": words with an *h aspiré* are elided like other h words (*l'homard*).
