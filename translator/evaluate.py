@@ -32,6 +32,7 @@ def word_accuracy(predicted, reference):
 
 
 NEW_TESTS = os.path.join(DATA_DIR, "test_sentences_new.csv")
+V2_TESTS = os.path.join(DATA_DIR, "test_sentences_v2.csv")   # 40 sentences with the new words
 
 
 def score_set(tests):
@@ -47,6 +48,7 @@ def evaluate_all():
     """Accuracy on both test sets, and perplexity for k = 1 and k = 0.1.  # LAB04"""
     rows, accuracy = score_set(load_test_sentences())
     new_rows, new_accuracy = score_set(load_test_sentences(NEW_TESTS))
+    v2_rows, v2_accuracy = score_set(load_test_sentences(V2_TESTS))
 
     # Perplexity: train on 90% of the corpus, test on the other 10% (never seen in training).
     corpus = load_corpus()
@@ -56,6 +58,7 @@ def evaluate_all():
     ppl = {k: perplexity(held_out, train_lm(train, k=k)) for k in (1.0, 0.1)}
     return {"rows": rows, "accuracy": accuracy, "perplexity": ppl,
             "new_rows": new_rows, "new_accuracy": new_accuracy,
+            "v2_rows": v2_rows, "v2_accuracy": v2_accuracy,
             "held_out": len(held_out), "train": len(train)}
 
 
@@ -82,6 +85,15 @@ def print_results_table(results):
         print(f"{name:<18} {acc:6.1f} %")
     print(f"Exact matches: {len(new) - len(new_wrong)} of {len(new)}. Wrong ones:")
     for english, reference, outputs in new_wrong:
+        print(f"  {english:<36} -> {outputs[2]:<38} (ref: {reference})")
+
+    v2 = results["v2_rows"]
+    v2_wrong = [r for r in v2 if r[2][2].lower() != r[1].lower()]
+    print(f"\nNew-words test set: {len(v2)} sentences using the added words, written before any run")
+    for name, acc in results["v2_accuracy"].items():
+        print(f"{name:<18} {acc:6.1f} %")
+    print(f"Exact matches: {len(v2) - len(v2_wrong)} of {len(v2)}. Wrong ones:")
+    for english, reference, outputs in v2_wrong:
         print(f"  {english:<36} -> {outputs[2]:<38} (ref: {reference})")
 
 

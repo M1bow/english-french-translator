@@ -29,6 +29,13 @@ CASES = [
     ("She goes to the airport.", "Elle va à l'aéroport"),                 # fixed: was "au aéroport"
     ("The door of the hotel", "La porte de l'hôtel"),                     # fixed: was "du hôtel"
     ("We study chemistry at school.", "Nous étudions chimie à l'école"),  # fixed: was "au école"
+    # words added in the bigger dictionary (version 2)
+    ("The parrot is green.", "Le perroquet est vert"),
+    ("The squirrel eats an almond.", "L'écureuil mange une amande"),
+    ("She wears a black belt.", "Elle porte une ceinture noire"),
+    ("The soup is tasty.", "La soupe est savoureuse"),
+    ("They punish the thief.", "Ils punissent le voleur"),
+    ("The plane lands at the airport.", "L'avion atterrit à l'aéroport"),
 ]
 
 
@@ -58,6 +65,7 @@ def test_evaluation():
     results = evaluate_all()
     assert round(results["accuracy"]["3. + LM + rules"], 1) == 100.0
     assert results["new_accuracy"]["3. + LM + rules"] >= 90.0
+    assert results["v2_accuracy"]["3. + LM + rules"] >= 90.0
     assert results["perplexity"][0.1] < results["perplexity"][1.0]
 
 

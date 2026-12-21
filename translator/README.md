@@ -1,4 +1,9 @@
-# English to French translator
+# English to French translator (version 2: bigger dictionary)
+
+> **This is version 2**, on the `bigger-dictionary` branch. It adds 1,308 English words
+> (2,395 in total) and 3,263 French corpus lines; no old row was removed or changed.
+> **Version 1 is untouched** on the `final-fixed` branch, in the folder `english-french-translator-final`.
+> See [What changed in version 2](#what-changed-in-version-2).
 
 A small translator for short English sentences, built only from the course labs:
 LAB02 preprocessing, LAB03 edit distance and regular expressions, LAB04 bigram
@@ -30,7 +35,7 @@ On a Mac, always type `python3`, not `python`.
 ### 2. Go to the project folder
 
 ```bash
-cd "/Users/ahmedtayel/Projects/NLP /english-french-translator-final"
+cd "/Users/ahmedtayel/Projects/NLP /english-french-translator-v2"
 ```
 
 Keep the quotes: the folder name `NLP ` ends with a space. If the project is somewhere else,
@@ -40,7 +45,7 @@ Finder into the Terminal window.
 To get a fresh copy from GitHub instead:
 
 ```bash
-git clone -b final-fixed https://github.com/M1bow/english-french-translator.git
+git clone -b bigger-dictionary https://github.com/M1bow/english-french-translator.git
 ```
 
 ```bash
@@ -153,8 +158,8 @@ python3 translator/preprocess.py
 ends with:
 
 ```
-dictionary: 1087 English words, 1539 rows, every row has a POS tag (adj, adv, conj, det, noun, num, prep, pron, verb)
-corpus: 2619 sentences, 1803 distinct words, 1358/1359 dictionary French words seen in it
+dictionary: 2395 English words, 3272 rows, every row has a POS tag (adj, adv, conj, det, noun, num, prep, pron, verb)
+corpus: 5882 sentences, 4040 distinct words, 2903/2904 dictionary French words seen in it
 test set: 25 pairs, every word covered by the dictionary
 All preprocess checks passed.
 ```
@@ -170,12 +175,12 @@ prints every test sentence with its translation (`ok` = exact match), then:
 ```
 Version            Word accuracy
 1. Word by word      70.1 %
-2. + bigram LM       83.1 %
+2. + bigram LM       83.2 %
 3. + LM + rules     100.0 %
 
-LM perplexity on 261 held-out French lines (trained on the other 2358):
-  k = 1.0   144.69
-  k = 0.1    73.21
+LM perplexity on 588 held-out French lines (trained on the other 5294):
+  k = 1.0   223.80
+  k = 0.1   111.27
 
 Exact matches: 25 of 25
 
@@ -184,6 +189,13 @@ Fresh test set: 50 sentences written after the rules, never tuned on
 2. + bigram LM       65.7 %
 3. + LM + rules      90.8 %
 Exact matches: 39 of 50. Wrong ones:
+...
+
+New-words test set: 40 sentences using the added words, written before any run
+1. Word by word      69.8 %
+2. + bigram LM       81.5 %
+3. + LM + rules      91.0 %
+Exact matches: 33 of 40. Wrong ones:
 ...
 ```
 
@@ -271,13 +283,19 @@ For a course project the best choice is the one already here: **plain Python, st
 | Version | Word accuracy |
 |---|---|
 | 1. Word by word | 70.1 % |
-| 2. + bigram LM | 83.1 % |
+| 2. + bigram LM | 83.2 % |
 | 3. + LM + rules | 100.0 % (25 of 25 sentences exact) |
 
 On a **fresh test set** of 50 new sentences (`data/test_sentences_new.csv`), written after the rules and
 never used to tune them: 58.4 % → 65.7 % → **90.8 %** (39 of 50 exact). This is the honest number.
 
-LM perplexity on 261 held-out French lines (trained on the other 2,358): k = 1.0 → 144.69, k = 0.1 → 73.21.
+On the **new-words test set** of 40 sentences (`data/test_sentences_v2.csv`) that use the added words,
+written before the translator was run on them: 69.8 % → 81.5 % → **91.0 %** (33 of 40 exact).
+
+LM perplexity on 588 held-out French lines (trained on the other 5,294): k = 1.0 → 223.80, k = 0.1 → 111.27.
+It is higher than in version 1 (144.69 and 73.21) because the vocabulary more than doubled
+(1,803 → 4,040 French words) and most new words appear only 2 or 3 times, so held-out lines
+contain rarer words. The two numbers are not comparable; k = 0.1 is still clearly better than k = 1.
 
 ## Files
 
@@ -285,11 +303,12 @@ LM perplexity on 261 held-out French lines (trained on the other 2,358): k = 1.0
 |---|---|---|
 | `preprocess.py` | `clean()`, `fix_spelling()`, `min_edit_distance()` | Ahmed (Group 1) |
 | `preprocess.py` | `load_dictionary()`, `load_corpus()` | Omar (Group 1) |
-| `data/dictionary.csv` | 1,087 English words, 1,539 rows (english,french,pos), every row POS-tagged | Omar (Group 1), extended |
-| `data/french_corpus.txt` | 2,619 lowercase French sentences for the LM | Omar (Group 1), extended |
+| `data/dictionary.csv` | 2,395 English words, 3,272 rows (english,french,pos), every row POS-tagged | Omar (Group 1), extended |
+| `data/french_corpus.txt` | 5,882 lowercase French sentences for the LM | Omar (Group 1), extended |
 | `data/english_words.txt` | About 9,900 common English words, so real words are not "corrected" ([source](https://github.com/first20hours/google-10000-english), educational use) | |
 | `data/test_sentences.csv` | 25 English/French test pairs, 4 of them noisy | Ahmed (Group 1) |
 | `data/test_sentences_new.csv` | 50 fresh test pairs, never used to tune the rules | added |
+| `data/test_sentences_v2.csv` | 40 test pairs that use the version-2 words, never used for tuning | added (v2) |
 | `lm.py` | `train_lm()`, `score()`, `perplexity()` | Aya (Group 2) |
 | `translate.py` | `translate()`, `translate_word_by_word()`, the rules | Mariam (Group 2) |
 | `evaluate.py` | Accuracy of the 3 versions and perplexity | Aya (Group 2) |
@@ -312,12 +331,32 @@ LM perplexity on 261 held-out French lines (trained on the other 2,358): k = 1.0
 - The scores did not change: the fixed sentences are not in the test sets, except "We study chemistry
   at school", which now gets *à l'école* but still misses *la chimie*.
 
+## What changed in version 2
+
+- **1,308 new English words** in `data/dictionary.csv`: 1,733 new rows, each with english, french and pos.
+  All 1,539 old rows are still there, unchanged (the new rows are added at the end).
+  New English words by type: 734 nouns, 175 adjectives (masculine and feminine forms),
+  312 verb forms (156 verbs: je/tu, nous and ils forms, plus the English "-s" form), 64 adverbs,
+  and 23 numbers, prepositions, conjunctions and determiners.
+- **3,263 new lines** in `data/french_corpus.txt`, so the LM has seen every new French word and learns
+  each noun's gender (from *le/la/un/une*) and the verb forms after each pronoun. Nothing was removed.
+- Every new word was checked before it went in: one clean English token, not already in the dictionary,
+  a lowercase French word, and no clash with an existing French word of another type
+  (e.g. *joue* is a verb, so "cheek" was left out).
+- A third test set, `data/test_sentences_v2.csv` (40 sentences with the new words), and `evaluate.py`,
+  `tests.py`, `simple_app.py` and the notebook show its results.
+- Scores on the old test sets did not drop: 100 % and 90.8 % as before.
+- Words left out on purpose: the missing words of the fresh test set ("over", "football", "sleeping"),
+  so that its 90.8 % stays a fair score.
+
 ## Honest limits
 
-- Short, simple sentences in the present tense, about 1,100 English words. Other words show as `[word?]`.
+- Short, simple sentences in the present tense, about 2,400 English words. Other words show as `[word?]`.
 - The rules were written after looking at the 25 test sentences, so 100 % is optimistic; 90.8 % on the fresh set is the fair score.
 - Missing: "du pain" (partitive), "on Sunday" → *dimanche*, "-ing" forms ("is sleeping"), "near" → *près de*.
 - No object pronouns ("I love you" → *j'aime vous*), no infinitives ("I want to eat"), no past tenses.
 - "open" is only a verb in the dictionary, so "the door is open" gives *est ouvrons*.
 - A letter swap like "teh" costs 2 edits, so it is not fixed.
+- "le homard": words with an *h aspiré* are elided like other h words (*l'homard*).
+- An English word that is both a noun and a verb gets one meaning only ("she brushes" is read as the noun *brosses*).
 - Next step: a statistical or neural translation model trained on real parallel text.
