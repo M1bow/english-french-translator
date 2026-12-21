@@ -1,4 +1,4 @@
-# English to French translator
+# English to French translator (Final Fixed - V1)
 
 A small translator for short English sentences, built only from the course labs:
 LAB02 preprocessing, LAB03 edit distance and regular expressions, LAB04 bigram
@@ -9,6 +9,16 @@ python3 translator/translate.py "I hate ducks"
 ...
 4. + rules:          Je déteste les canards
 ```
+
+## Versions
+
+| Version | Branch | Folder on the Mac | What it adds |
+|---|---|---|---|
+| **Final Fixed - V1** | [`final-fixed-v1`](https://github.com/M1bow/english-french-translator/tree/final-fixed-v1) | `english-french-translator-final` | The finished course project: 1,087-word dictionary, bigram LM, rules, tests, web apps |
+| **Bigger Dictionary - V2** | [`bigger-dictionary-v2`](https://github.com/M1bow/english-french-translator/tree/bigger-dictionary-v2) | `english-french-translator-v2` | 1,308 more English words (2,395 in total) and 3,263 more corpus lines |
+| **With Dataset - V3** | [`with-dataset-v3`](https://github.com/M1bow/english-french-translator/tree/with-dataset-v3) | `english-french-translator-v3` | The 50k English–French dataset, phrase table, infinitives, -ing forms, team footer |
+
+You are reading **Final Fixed - V1**.
 
 ## Run it on a Mac (step by step)
 
@@ -40,7 +50,7 @@ Finder into the Terminal window.
 To get a fresh copy from GitHub instead:
 
 ```bash
-git clone -b final-fixed https://github.com/M1bow/english-french-translator.git
+git clone -b final-fixed-v1 https://github.com/M1bow/english-french-translator.git
 ```
 
 ```bash
