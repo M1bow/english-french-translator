@@ -14,6 +14,12 @@ import re
 import sys
 
 import streamlit as st
+from streamlit import runtime
+
+# "python3 app.py" also works: if not started by Streamlit, restart through "streamlit run".
+if __name__ == "__main__" and not runtime.exists():
+    os.execv(sys.executable, [sys.executable, "-m", "streamlit", "run", os.path.abspath(__file__)])
+
 import streamlit.components.v1 as components
 
 # Ensure sibling modules (preprocess.py, lm.py, translate.py) are importable

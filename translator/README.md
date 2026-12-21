@@ -91,6 +91,7 @@ python3 -m pip install streamlit
 python3 -m streamlit run translator/app.py
 ```
 
+`python3 translator/app.py` also works: it restarts itself through Streamlit.
 It opens at <http://localhost:8501>. Type a sentence and press **Translate**; **Info** shows the
 pipeline details. Press **Ctrl + C** in Terminal to stop it. (If Streamlit asks for an email the
 first time, just press Return.)
