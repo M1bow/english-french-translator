@@ -92,7 +92,7 @@ def min_edit_distance(source, target):
 
 
 def load_english_words(path=os.path.join(DATA_DIR, "english_words.txt")):
-    """The 10,000 most common English words (Google web corpus list), one per line.  # LAB03"""
+    """About 9,900 common English words (Google 10,000 list, cleaned), one per line.  # LAB03"""
     with open(path, encoding="utf-8") as f:
         return {line.strip().lower() for line in f if line.strip()}
 

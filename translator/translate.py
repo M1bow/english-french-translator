@@ -212,6 +212,21 @@ for _pairs in DICTIONARY.values():
                 VERB_PLURAL[_v] = _ils[0]
 
 
+# The verb form each subject pronoun takes: je mange, nous mangeons, ils mangent.
+# Most verbs have 3 forms in the dictionary (je/tu, nous, ils/elles); avoir and être are listed by hand.
+VERB_PERSON = {}
+for _pairs in DICTIONARY.values():
+    _verbs = [fr for fr, pos in _pairs if pos == "verb"]
+    if len(_verbs) == 3 and _verbs[1].endswith("ons") and _verbs[2].endswith("nt"):
+        _sg, _nous, _ils = _verbs
+        for _v in _verbs:
+            VERB_PERSON[_v] = {"je": _sg, "tu": _sg, "nous": _nous, "ils": _ils, "elles": _ils}
+for _forms in ({"je": "ai", "tu": "as", "nous": "avons", "ils": "ont", "elles": "ont"},
+               {"tu": "es", "nous": "sommes", "vous": "êtes", "ils": "sont", "elles": "sont"}):
+    for _v in _forms.values():
+        VERB_PERSON[_v] = _forms
+
+
 # Words after which a plural noun needs no "des": determiners, numbers, de/à ...
 NO_ARTICLE_NEEDED = (set(DET_FAMILY) | _words_with_pos("num") | BEFORE_NOUN | ADJECTIVES
                      | {"de", "du", "à", "au", "aux", "en", "et", "ou", "pas", "d'", "l'"}
@@ -274,11 +289,18 @@ RULES = [
     # 4. A plural noun takes the plural verb: "les enfants mangeons" -> "les enfants mangent"
     (rf"\b(les|des|mes|tes|ses|ces) ((?:\S+ )?)({_alt(PLURAL_NOUNS)}) ({_alt(VERB_PLURAL)})\b",
      lambda m: f"{m.group(1)} {m.group(2)}{m.group(3)} {VERB_PLURAL[m.group(4)]}"),
+    #    A subject pronoun takes its own verb form: "je boivent" -> "je bois", "nous mange" -> "nous mangeons"
+    (rf"\b(je|tu|nous|vous|ils|elles) ({_alt(VERB_PERSON)})\b",
+     lambda m: f"{m.group(1)} {VERB_PERSON[m.group(2)].get(m.group(1), m.group(2))}"),
     # 5. Adjective agrees with its noun: "chien blanche" -> "chien blanc", "chats noir" -> "chats noirs"
     (rf"(?<!de la )(?<!de le )(?<!\bdu )\b(?P<noun>{_alt(NOUNS)}) (?P<verb>(?:(?:ne )?(?:est|sont) (?:pas )?)?)(?P<adj>{_alt(ADJ_FORMS)})\b", _fix_adjective),
     (rf"\b(?P<adj>{_alt(ADJ_FORMS)}) (?P<noun>{_alt(NOUNS)})\b", _fix_adjective),
-    # 6. Contractions: "de le" -> "du", "à les" -> "aux"
-    (r"\bde le\b", "du"), (r"\bde les\b", "des"), (r"\bà le\b", "au"), (r"\bà les\b", "aux"),
+    # 6. Contractions: "de le" -> "du", "à les" -> "aux", but not before a vowel or h:
+    #    "à le école" stays for rule 8, which makes it "à l'école" (not "au école")
+    (r"\bde le\b(?! [aeiouyhàâéèêîôû])", "du"), (r"\bde les\b", "des"),
+    (r"\bà le\b(?! [aeiouyhàâéèêîôû])", "au"), (r"\bà les\b", "aux"),
+    #    and when the LM picked "au" / "du" before a vowel: "au école" -> "à l'école"
+    (r"\bau (?=[aeiouyhàâéèêîôû])", "à l'"), (r"\bdu (?=[aeiouyhàâéèêîôû])", "de l'"),
     # 7. Negation around the verb: "je aime pas" -> "je ne aime pas"
     (r"\b(\S+) pas\b", r"ne \1 pas"),
     # 8. Elision before a vowel or h: "le eau" -> "l'eau", "ne aime" -> "n'aime"
@@ -297,6 +319,7 @@ def apply_reorder_rules(french):
 
 def translate(sentence, verbose=False):
     """Full pipeline: clean -> English rules -> lookup -> LM picks candidates -> rules.  # LAB02-04"""
+    sentence = str(sentence or "")
     tokens = english_rules(english_tokens(sentence))
     if verbose:
         print(f"1. Clean + spelling: {english_tokens(sentence)}")
