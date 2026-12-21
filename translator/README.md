@@ -1,8 +1,8 @@
-# English to French translator (version 2: bigger dictionary)
+# English to French translator (Bigger Dictionary - V2)
 
-> **This is version 2**, on the `bigger-dictionary` branch. It adds 1,308 English words
+> **This is version 2**, on the `bigger-dictionary-v2` branch. It adds 1,308 English words
 > (2,395 in total) and 3,263 French corpus lines; no old row was removed or changed.
-> **Version 1 is untouched** on the `final-fixed` branch, in the folder `english-french-translator-final`.
+> **Version 1 is untouched** on the `final-fixed-v1` branch, in the folder `english-french-translator-final`.
 > See [What changed in version 2](#what-changed-in-version-2).
 
 A small translator for short English sentences, built only from the course labs:
@@ -14,6 +14,16 @@ python3 translator/translate.py "I hate ducks"
 ...
 4. + rules:          Je déteste les canards
 ```
+
+## Versions
+
+| Version | Branch | Folder on the Mac | What it adds |
+|---|---|---|---|
+| **Final Fixed - V1** | [`final-fixed-v1`](https://github.com/M1bow/english-french-translator/tree/final-fixed-v1) | `english-french-translator-final` | The finished course project: 1,087-word dictionary, bigram LM, rules, tests, web apps |
+| **Bigger Dictionary - V2** | [`bigger-dictionary-v2`](https://github.com/M1bow/english-french-translator/tree/bigger-dictionary-v2) | `english-french-translator-v2` | 1,308 more English words (2,395 in total) and 3,263 more corpus lines |
+| **With Dataset - V3** | [`with-dataset-v3`](https://github.com/M1bow/english-french-translator/tree/with-dataset-v3) | `english-french-translator-v3` | The 50k English–French dataset, phrase table, infinitives, -ing forms, team footer |
+
+You are reading **Bigger Dictionary - V2**.
 
 ## Run it on a Mac (step by step)
 
@@ -45,7 +55,7 @@ Finder into the Terminal window.
 To get a fresh copy from GitHub instead:
 
 ```bash
-git clone -b bigger-dictionary https://github.com/M1bow/english-french-translator.git
+git clone -b bigger-dictionary-v2 https://github.com/M1bow/english-french-translator.git
 ```
 
 ```bash
