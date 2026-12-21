@@ -104,6 +104,9 @@ PAGE = """<!DOCTYPE html>
   .table-wrap { overflow-x: auto; }
   .good { color: var(--good); font-weight: 600; }
   .hidden { display: none; }
+  footer.team { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); text-align: center;
+                color: var(--muted); font-size: .9rem; line-height: 1.7; }
+  footer.team b { color: var(--text); }
 </style>
 </head>
 <body>
@@ -138,6 +141,12 @@ PAGE = """<!DOCTYPE html>
     </div>
     <div id="results"></div>
   </div>
+
+  <footer class="team">
+    <div><b>Team:</b> Ahmed Ayman · Omar Mohamed · Mariam Waleed · Aya Nor el-deen</div>
+    <div><b>Supervisor:</b> Dr. Fatma Gadelrab &nbsp;|&nbsp; <b>Assistant Lecturer:</b> Badr Gamal</div>
+    <div>Faculty of Computers and Artificial Intelligence, Matrouh University</div>
+  </footer>
 </main>
 <script>
 const EXAMPLES = __EXAMPLES__;

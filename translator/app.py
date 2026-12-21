@@ -1414,3 +1414,21 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+
+# ---------------------------------------------------------------------------
+# 8. Footer: team, supervisor, faculty
+# ---------------------------------------------------------------------------
+
+st.markdown(
+    """
+    <div class="team-footer" style="margin-top:28px;padding:16px 8px 8px;border-top:1px solid rgba(120,110,130,0.25);
+         text-align:center;font-size:0.86rem;line-height:1.6;color:var(--ink-soft);">
+      <div><strong style="color:var(--ink);">Team:</strong>
+        Ahmed Ayman &middot; Omar Mohamed &middot; Mariam Waleed &middot; Aya Nor el-deen</div>
+      <div><strong style="color:var(--ink);">Supervisor:</strong> Dr. Fatma Gadelrab
+        &nbsp;|&nbsp; <strong style="color:var(--ink);">Assistant Lecturer:</strong> Badr Gamal</div>
+      <div>Faculty of Computers and Artificial Intelligence, Matrouh University</div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
